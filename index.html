@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F4C45">
-<meta property="og:title" content="Devbiz Welfare Foundation — Ranchi, Jharkhand">
-<meta property="og:description" content="Har daan ka pardarshi hisaab, 80G digital rasid, aur sangathan parivar.">
 <title>Devbiz Welfare Foundation</title>
 <script src="https://jsdelivr.net"></script>
 <style>
@@ -16,49 +14,28 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-  body {
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    background: var(--paper); color: var(--ink);
-    font-size: 15px; line-height: 1.45;
-  }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.45; }
   .screen { max-width: 480px; margin: 0 auto; min-height: 100vh; display: none; flex-direction: column; }
   .screen.on { display: flex; }
 
-  .hero, .home-top {
-    background: var(--teal); color: #fff;
-    padding: 20px 18px 24px; border-radius: 0 0 26px 26px;
-  }
-  .logo-box {
-    width: 46px; height: 46px; border-radius: 14px;
-    background: var(--marigold); display: grid; place-items: center; flex-shrink: 0;
-  }
+  .hero, .home-top { background: var(--teal); color: #fff; padding: 20px 18px 24px; border-radius: 0 0 26px 26px; }
+  .logo-box { width: 46px; height: 46px; border-radius: 14px; background: var(--marigold); display: grid; place-items: center; flex-shrink: 0; }
   .hero h1 { font-size: 24px; font-weight: 800; line-height: 1.15; }
   .hello { color: #CFE3DE; font-size: 13px; }
   .home-top h2 { font-size: 22px; font-weight: 800; }
-  .badge {
-    display: inline-block; margin-top: 6px; padding: 3px 11px;
-    background: var(--marigold); color: var(--ink);
-    border-radius: 999px; font-weight: 800; font-size: 12px; text-transform: uppercase;
-  }
+  .badge { display: inline-block; margin-top: 6px; padding: 3px 11px; background: var(--marigold); color: var(--ink); border-radius: 999px; font-weight: 800; font-size: 12px; text-transform: uppercase; }
   .badge.admin { background: #FFDAD6; color: #8C1D18; }
   .badge.leader { background: #D1FADF; color: #054F31; }
 
   .panel { padding: 16px 16px 96px; flex: 1; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; background: #E4EBE8; border-radius: 12px; padding: 4px; margin-bottom: 16px; }
   .tabs button { font: inherit; font-weight: 700; border: 0; background: transparent; color: var(--muted); padding: 9px; border-radius: 9px; cursor: pointer; }
-  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
-  form, .stack { display: grid; gap: 11px; }
+  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); }
+  form { display: grid; gap: 11px; }
   .field { display: grid; gap: 4px; }
   .field label { font-weight: 700; font-size: 13px; }
-  input, select, textarea {
-    font: inherit; width: 100%; min-height: 44px; padding: 9px 12px;
-    background: #fff; border: 1.5px solid var(--line); border-radius: 11px;
-  }
-  .btn {
-    font: inherit; font-weight: 800; font-size: 15px; min-height: 46px;
-    border: 0; border-radius: 12px; cursor: pointer;
-    background: var(--marigold); color: var(--ink); width: 100%; padding: 0 14px;
-  }
+  input, select, textarea { font: inherit; width: 100%; min-height: 44px; padding: 9px 12px; background: #fff; border: 1.5px solid var(--line); border-radius: 11px; }
+  .btn { font: inherit; font-weight: 800; font-size: 15px; min-height: 46px; border: 0; border-radius: 12px; cursor: pointer; background: var(--marigold); color: var(--ink); width: 100%; padding: 0 14px; }
   .btn.teal { background: var(--teal); color: #fff; }
   .btn.wa { background: #25D366; color: #fff; }
   .btn.danger { background: #B3261E; color: #fff; }
@@ -67,51 +44,31 @@
   .msg { font-size: 13px; font-weight: 700; min-height: 18px; }
   .msg.err { color: var(--err); } .msg.ok { color: var(--ok); }
 
-  .card {
-    background: #fff; border: 1.5px solid var(--line);
-    border-radius: 15px; padding: 14px; margin-bottom: 11px;
-  }
+  .card { background: #fff; border: 1.5px solid var(--line); border-radius: 15px; padding: 14px; margin-bottom: 11px; }
   .card h4 { font-size: 16px; font-weight: 800; }
   .muted { color: var(--muted); font-size: 13px; }
   .bar { margin: 8px 0 5px; height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
   .bar > span { display: block; height: 100%; background: var(--marigold); }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
-  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
   .stat-box { background: rgba(255,255,255,0.12); padding: 11px 13px; border-radius: 13px; margin-top: 12px; }
   .stat-box strong { font-size: 22px; display: block; color: var(--marigold); }
   .mini-stat { background: rgba(255,255,255,0.12); padding: 9px; border-radius: 11px; text-align: center; }
   .mini-stat strong { display: block; font-size: 16px; color: var(--marigold); }
 
-  .receipt, .id-card {
-    background: #FFFDF5; border: 2px dashed var(--marigold);
-    padding: 15px; border-radius: 15px; margin-top: 12px;
-  }
+  .receipt, .id-card { background: #FFFDF5; border: 2px dashed var(--marigold); padding: 15px; border-radius: 15px; margin-top: 12px; }
   .id-card { border-style: solid; border-color: var(--teal); background: linear-gradient(180deg, #0F4C45 0%, #0F4C45 74px, #FFFFFF 74px, #FFFFFF 100%); }
   .avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 3px solid var(--marigold); background: #E4EBE8; }
   .event-img { width: 100%; max-height: 210px; object-fit: cover; border-radius: 11px; margin: 8px 0; }
 
-  .nav {
-    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 480px; background: #fff;
-    border-top: 1.5px solid var(--line); display: flex; justify-content: space-around;
-    padding: 7px 2px calc(env(safe-area-inset-bottom) + 7px); z-index: 20;
-  }
-  .nav button {
-    border: 0; background: none; font: inherit; font-size: 11px; font-weight: 700;
-    color: var(--muted); display: flex; flex-direction: column; align-items: center; cursor: pointer;
-  }
+  .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1.5px solid var(--line); display: flex; justify-content: space-around; padding: 7px 2px 10px; z-index: 20; }
+  .nav button { border: 0; background: none; font: inherit; font-size: 11px; font-weight: 700; color: var(--muted); display: flex; flex-direction: column; align-items: center; cursor: pointer; }
   .nav button.active { color: var(--teal); font-weight: 800; }
   .nav button span:first-child { font-size: 18px; }
 
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
-    display: grid; place-items: center; padding: 16px; z-index: 50;
-  }
-  .modal-card {
-    background: #fff; width: 100%; max-width: 440px; max-height: 88vh;
-    overflow-y: auto; border-radius: 18px; padding: 18px;
-  }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: grid; place-items: center; padding: 16px; z-index: 50; }
+  .modal-card { background: #fff; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; border-radius: 18px; padding: 18px; }
 
   @media print {
     body * { visibility: hidden; }
@@ -125,7 +82,6 @@
 
 <div id="loading" class="screen on" style="justify-content:center;align-items:center;"><strong>Devbiz Welfare Foundation khul raha hai…</strong></div>
 
-<!-- AUTH SCREEN -->
 <main id="auth" class="screen">
   <header class="hero">
     <div class="row" style="justify-content:flex-start;gap:12px;margin-bottom:10px;">
@@ -177,7 +133,6 @@
   </section>
 </main>
 
-<!-- MAIN APP CONTAINER -->
 <main id="app" class="screen">
   <header class="home-top">
     <div class="row">
@@ -194,3 +149,11 @@
       </div>
       <div class="row" style="gap:6px;">
         <button type="button" onclick="toggleLang()" id="btn-lang" class="btn sm" style="background:rgba(255,255,255,0.18);color:#fff;">EN</button>
+        <button type="button" onclick="openTab('notifs')" class="btn sm" style="background:rgba(255,255,255,0.18);color:#fff;">🔔</button>
+        <button type="button" id="btn-auth-action" onclick="handleAuthBtn()" class="btn sm">Login</button>
+      </div>
+    </div>
+    <span id="u-role" class="badge">PUBLIC VISITOR</span>
+
+    <div class="stat-box row">
+      <div><span class="hello" id="lbl-tot">Kul Daan (Total Fund)</span><strong id="tot-fund">₹0</strong></div>
