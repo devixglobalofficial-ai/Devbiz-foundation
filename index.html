@@ -80,8 +80,6 @@
 </head>
 <body>
 
-<div id="loading" class="screen on" style="justify-content:center;align-items:center;"><strong>Devbiz Welfare Foundation khul raha hai…</strong></div>
-
 <main id="auth" class="screen">
   <header class="hero">
     <div class="row" style="justify-content:flex-start;gap:12px;margin-bottom:10px;">
@@ -133,7 +131,7 @@
   </section>
 </main>
 
-<main id="app" class="screen">
+<main id="app" class="screen on">
   <header class="home-top">
     <div class="row">
       <div class="row" style="gap:10px;flex:1;min-width:0;">
@@ -157,3 +155,9 @@
 
     <div class="stat-box row">
       <div><span class="hello" id="lbl-tot">Kul Daan (Total Fund)</span><strong id="tot-fund">₹0</strong></div>
+      <button type="button" onclick="openTab('donate')" class="btn sm">+ Daan Karein</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div id="view-home" class="view">
