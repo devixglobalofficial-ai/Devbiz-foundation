@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F4C45">
+<title>Devbiz Welfare Foundation</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --teal: #0F4C45; --ink: #14231F; --marigold: #F2A900;
+    --paper: #F3F6F4; --muted: #5B6B66; --line: #D5DEDA;
+    --track: #DCE6E2; --err: #B3261E; --ok: #1B6B3A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--paper); color: var(--ink);
+    font-size: 16px; line-height: 1.45;
+  }
+  .screen { max-width: 480px; margin: 0 auto; min-height: 100vh; display: none; flex-direction: column; }
+  .screen.on { display: flex; }
+
+  .hero, .home-top {
+    background: var(--teal); color: #fff;
+    padding: 28px 20px 32px; border-radius: 0 0 28px 28px;
+  }
+  .mark {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--marigold); color: var(--ink);
+    display: grid; place-items: center; font-weight: 800; font-size: 26px; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.15; }
+  .hero p, .hello { color: #CFE3DE; font-size: 15px; margin-top: 4px; }
+  .home-top h2 { font-size: 26px; font-weight: 800; }
+  .badge {
+    display: inline-block; margin-top: 8px; padding: 3px 12px;
+    background: var(--marigold); color: var(--ink);
+    border-radius: 999px; font-weight: 700; font-size: 13px;
+  }
+
+  .panel { padding: 20px 20px 96px; flex: 1; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: #E4EBE8; border-radius: 12px; padding: 4px; margin-bottom: 18px; }
+  .tabs button { font: inherit; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 10px; border-radius: 9px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  form { display: grid; gap: 14px; }
+  .field { display: grid; gap: 4px; }
+  .field label { font-weight: 600; font-size: 14px; }
+  input, select, textarea {
+    font: inherit; width: 100%; min-height: 46px; padding: 10px 12px;
+    background: #fff; border: 1.5px solid var(--line); border-radius: 12px;
+  }
+  .btn {
+    font: inherit; font-weight: 800; font-size: 17px; min-height: 50px;
+    border: 0; border-radius: 14px; cursor: pointer;
+    background: var(--marigold); color: var(--ink); width: 100%;
+  }
+  .btn.teal { background: var(--teal); color: #fff; }
+  .btn.wa { background: #25D366; color: #fff; }
+  .btn.sm { min-height: 38px; font-size: 14px; padding: 0 14px; width: auto; }
+  .btn.quiet { background: transparent; border: 1.5px solid var(--ink); }
+  .msg { font-size: 14px; font-weight: 600; min-height: 20px; }
+  .msg.err { color: var(--err); } .msg.ok { color: var(--ok); }
+
+  .card {
+    background: #fff; border: 1.5px solid var(--line);
+    border-radius: 16px; padding: 16px; margin-bottom: 12px;
+  }
+  .card h4 { font-size: 18px; font-weight: 800; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .bar { margin: 10px 0 6px; height: 9px; border-radius: 99px; background: var(--track); overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--marigold); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .stat-box { background: rgba(255,255,255,0.12); padding: 12px; border-radius: 14px; margin-top: 14px; }
+  .stat-box strong { font-size: 26px; display: block; color: var(--marigold); }
+
+  .receipt {
+    background: #FFFDF5; border: 2px dashed var(--marigold);
+    padding: 16px; border-radius: 16px; margin-top: 14px;
+  }
+
+  .nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px; background: #fff;
+    border-top: 1.5px solid var(--line); display: flex; justify-content: space-around;
+    padding: 8px 4px calc(env(safe-area-inset-bottom) + 8px); z-index: 20;
+  }
+  .nav button {
+    border: 0; background: none; font: inherit; font-size: 12px; font-weight: 600;
+    color: var(--muted); display: flex; flex-direction: column; align-items: center; cursor: pointer;
+  }
+  .nav button.active { color: var(--teal); font-weight: 800; }
+  .nav button span:first-child { font-size: 19px; }
+</style>
+</head>
+<body>
+
+<div id="loading" class="screen on" style="justify-content:center;align-items:center;"><strong>Ruko, app khul raha hai…</strong></div>
+
+<!-- 1. AUTH SCREEN -->
+<main id="auth" class="screen">
+  <header class="hero">
+    <div class="mark">D</div>
+    <h1>Devbiz Welfare Foundation</h1>
+    <p>Har daan ka hisaab, aapke phone par.</p>
+  </header>
+  <section class="panel">
+    <div class="tabs">
+      <button type="button" id="tab-login" aria-selected="true" onclick="switchAuth('login')">Login</button>
+      <button type="button" id="tab-signup" aria-selected="false" onclick="switchAuth('signup')">Naya account</button>
+    </div>
+
+    <form id="form-login">
+      <div class="field"><label>Email</label><input id="l-email" type="email" required></div>
+      <div class="field"><label>Password</label><input id="l-pass" type="password" required></div>
+      <div id="l-msg" class="msg"></div>
+      <button class="btn" type="submit">Login karo</button>
+    </form>
+
+    <form id="form-signup" hidden>
+      <div class="field"><label>Poora naam</label><input id="s-name" type="text" required></div>
+      <div class="field"><label>Mobile number</label><input id="s-phone" type="tel" maxlength="14" required></div>
+      <div class="field"><label>Email</label><input id="s-email" type="email" required></div>
+      <div class="field"><label>Password (min 6 akshar)</label><input id="s-pass" type="password" minlength="6" required></div>
+      <div class="field">
+        <label>Aap kaise judna chahte hain?</label>
+        <select id="s-role">
+          <option value="donor">Donor: daan dena chahta/chahti hoon</option>
+          <option value="member">Member: sadasya banna chahta/chahti hoon</option>
+          <option value="volunteer">Volunteer / Staff</option>
+        </select>
+      </div>
+      <div id="s-msg" class="msg"></div>
+      <button class="btn" type="submit">Account banao</button>
+    </form>
+  </section>
+</main>
+
+<!-- MAIN APP CONTAINER -->
+<main id="app" class="screen">
+  <header class="home-top">
+    <div class="row">
+      <div>
+        <p class="hello">Namaste,</p>
+        <h2 id="u-name">Sadasya</h2>
+      </div>
+      <button onclick="openTab('notifs')" class="btn sm" style="background:rgba(255,255,255,0.18);color:#fff;">🔔 Alerts</button>
+    </div>
+    <span id="u-role" class="badge">Member</span>
+    <div class="stat-box row">
+      <div><span class="hello">Kul Daan (Total Fund)</span><strong id="tot-fund">₹0</strong></div>
+      <button onclick="openTab('donate')" class="btn sm">+ Daan Karein</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <!-- 2. HOME DASHBOARD -->
+    <div id="view-home" class="view">
+      <div class="grid2">
+        <button class="card" onclick="openTab('mydonations')" style="text-align:left;cursor:pointer;"><h4>🧾 80G Receipt</h4><p class="muted">Mere daan aur rasid</p></button>
+        <button class="card" onclick="openTab('members')" style="text-align:left;cursor:pointer;"><h4>👥 Members</h4><p class="muted">Naya sadasya jodein</p></button>
+        <button class="card" onclick="openTab('beneficiaries')" style="text-align:left;cursor:pointer;"><h4>🤝 Labharthi</h4><p class="muted">Staff aid list</p></button>
+        <button class="card" onclick="openTab('campaigns')" style="text-align:left;cursor:pointer;"><h4>🎯 Abhiyan</h4><p class="muted">Active campaigns</p></button>
+      </div>
+      <h3 style="margin-bottom:10px;">Haal ke Daan (Recent)</h3>
+      <div id="home-donations"></div>
+    </div>
+
+    <!-- 3. DONATE & INSTANT 80G RECEIPT -->
+    <div id="view-donate" class="view" hidden>
+      <h3 style="margin-bottom:12px;">Naya Daan (UPI / Online)</h3>
+      <form id="donateForm" class="card">
+        <div class="field"><label>Daata ka Naam</label><input id="d-name" required></div>
+        <div class="field"><label>Mobile Number</label><input id="d-phone" type="tel" required></div>
+        <div class="field"><label>Rashi (₹ Amount)</label><input id="d-amount" type="number" min="1" required></div>
+        <div class="field"><label>Abhiyan Chunein (Campaign)</label><select id="d-camp"><option value="">General Welfare Fund</option></select></div>
+        <div class="field"><label>UPI Reference / Transaction ID</label><input id="d-payid" placeholder="e.g. 432198765432"></div>
+        <button type="submit" class="btn">Daan Jama Karein</button>
+      </form>
+      <div id="receipt-area" class="receipt" hidden></div>
+    </div>
+
+    <!-- 4. MY DONATIONS & 80G -->
+    <div id="view-mydonations" class="view" hidden>
+      <h3 style="margin-bottom:12px;">Daan Itihas & 80G Receipt</h3>
+      <div id="all-donations"></div>
+    </div>
+
+    <!-- 5. CAMPAIGNS -->
+    <div id="view-campaigns" class="view" hidden>
+      <div class="row" style="margin-bottom:12px;">
+        <h3>Active Campaigns</h3>
+        <button onclick="toggleEl('add-camp-box')" class="btn sm teal">+ Naya</button>
+      </div>
+      <form id="add-camp-box" class="card" hidden>
+        <input id="c-title" placeholder="Abhiyan ka naam (e.g. Shiksha)" required>
+        <input id="c-goal" type="number" placeholder="Target Rashi (₹)" required>
+        <button type="submit" class="btn teal">Campaign Save Karein</button>
+      </form>
+      <div id="campaigns-list"></div>
+    </div>
+
+    <!-- 6. MEMBERS -->
+    <div id="view-members" class="view" hidden>
+      <h3 style="margin-bottom:12px;">Member Registration & Profile</h3>
+      <form id="memberForm" class="card">
+        <input id="m-name" placeholder="Sadasya ka Poora Naam" required>
+        <input id="m-phone" type="tel" placeholder="Mobile Number" required>
+        <select id="m-role"><option value="Member">Member</option><option value="Volunteer">Volunteer</option><option value="Staff">Staff</option></select>
+        <button type="submit" class="btn teal">Sadasya Register Karein</button>
+      </form>
+      <h4 style="margin:14px 0 8px;">Registered Members</h4>
+      <div id="members-list"></div>
+      <button onclick="logout()" class="btn quiet" style="margin-top:20px;">Logout Karein</button>
+    </div>
+
+    <!-- 7. BENEFICIARIES -->
+    <div id="view-beneficiaries" class="view" hidden>
+      <div class="row" style="margin-bottom:12px;">
+        <h3>Labharthi (Beneficiaries)</h3>
+        <button onclick="toggleEl('add-ben-box')" class="btn sm">+ Add</button>
+      </div>
+      <form id="add-ben-box" class="card" hidden>
+        <input id="b-name" placeholder="Labharthi ka Naam" required>
+        <input id="b-phone" type="tel" placeholder="Phone Number">
+        <input id="b-aid" placeholder="Madad ka vivaran (e.g. Medical ₹5000)" required>
+        <button type="submit" class="btn">Record Save Karein</button>
+      </form>
+      <div id="beneficiaries-list"></div>
+    </div>
+
+    <!-- 8. NOTIFICATIONS -->
+    <div id="view-notifs" class="view" hidden>
+      <div class="row" style="margin-bottom:12px;">
+        <h3>Notifications</h3>
+        <button onclick="toggleEl('add-notif-box')" class="btn sm teal">+ Post</button>
+      </div>
+      <form id="add-notif-box" class="card" hidden>
+        <input id="n-title" placeholder="Suchna ka Title" required>
+        <textarea id="n-msg" placeholder="Sandesh likhein..." required></textarea>
+        <button type="submit" class="btn teal">Notification Bhejein</button>
+      </form>
+      <div id="notifs-list"></div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="nav">
+    <button id="nav-home" class="active" onclick="openTab('home')"><span>🏠</span><span>Home</span></button>
+    <button id="nav-donate" onclick="openTab('donate')"><span>💝</span><span>Donate</span></button>
+    <button id="nav-campaigns" onclick="openTab('campaigns')"><span>🎯</span><span>Campaigns</span></button>
+    <button id="nav-members" onclick="openTab('members')"><span>👥</span><span>Members</span></button>
+    <button id="nav-beneficiaries" onclick="openTab('beneficiaries')"><span>🤝</span><span>Staff</span></button>
+  </nav>
+</main>
+
+<script>
+  const SUPABASE_URL = 'https://xjyppghtqekcorfgdzkj.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_poXL93K12GJxmpTzDbHB_g_Pmabw2zX';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+  }
+  function switchAuth(mode) {
+    document.getElementById('tab-login').setAttribute('aria-selected', mode === 'login');
+    document.getElementById('tab-signup').setAttribute('aria-selected', mode === 'signup');
+    document.getElementById('form-login').hidden = mode !== 'login';
+    document.getElementById('form-signup').hidden = mode !== 'signup';
+  }
+  function openTab(tab) {
+    document.querySelectorAll('.view').forEach(v => v.hidden = true);
+    document.getElementById('view-' + tab).hidden = false;
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    const activeBtn = document.getElementById('nav-' + tab);
+    if (activeBtn) activeBtn.classList.add('active');
+  }
+  function toggleEl(id) { const el = document.getElementById(id); el.hidden = !el.hidden; }
+
+  document.getElementById('form-login').onsubmit = async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('l-msg'); msg.textContent = 'Login ho raha hai...';
+    const { error } = await sb.auth.signInWithPassword({
+      email: document.getElementById('l-email').value,
+      password: document.getElementById('l-pass').value
+    });
+    if (error) { msg.className = 'msg err'; msg.textContent = error.message; }
+    else { initApp(); }
+  };
+
+  document.getElementById('form-signup').onsubmit = async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('s-msg'); msg.textContent = 'Account ban raha hai...';
+    const { error } = await sb.auth.signUp({
+      email: document.getElementById('s-email').value,
+      password: document.getElementById('s-pass').value,
+      options: { data: {
+        name: document.getElementById('s-name').value,
+        phone: document.getElementById('s-phone').value,
+        role: document.getElementById('s-role').value
+      }}
+    });
+    if (error) { msg.className = 'msg err'; msg.textContent = error.message; }
+    else { msg.className = 'msg ok'; msg.textContent = 'Account ban gaya! Ab app khul raha hai...'; initApp(); }
+  };
+
+  async function logout() { await sb.auth.signOut(); showScreen('auth'); }
+
+  async function initApp() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { showScreen('auth'); return; }
+    const meta = session.user.user_metadata || {};
+    document.getElementById('u-name').textContent = meta.name || session.user.email;
+    document.getElementById('u-role').textContent = (meta.role || 'Member').toUpperCase();
+    document.getElementById('d-name').value = meta.name || '';
+    document.getElementById('d-phone').value = meta.phone || '';
+    showScreen('app');
+    loadData();
+  }
+
+  async function loadData() {
+    const { data: dons } = await sb.from('donations').select('*').order('id', { ascending: false });
+    const dList = dons || [];
+    const total = dList.reduce((s, x) => s + Number(x.amount || 0), 0);
+    document.getElementById('tot-fund').textContent = '₹' + total.toLocaleString('en-IN');
+
+    document.getElementById('home-donations').innerHTML = dList.slice(0, 3).map(d =>
+      `<div class="card row"><div><strong>${d.donor_name || 'Donor'}</strong><p class="muted">${d.payment_mode || 'UPI'}</p></div><strong>₹${d.amount}</strong></div>`
+    ).join('') || '<p class="muted">Abhi koi entry nahi hai.</p>';
+
+    document.getElementById('all-donations').innerHTML = dList.map(d => {
+      const waText = encodeURIComponent(`*Devbiz Welfare Foundation - Daan Rasid*\nDaata: ${d.donor_name || 'Donor'}\nRashi: ₹${d.amount}\nRef ID: ${d.payment_mode || 'UPI'}\nDhanyavaad!`);
+      return `<div class="card row">
+        <div><h4>₹${d.amount}</h4><p class="muted">${d.donor_name || 'Donor'} • ${d.payment_mode || 'UPI'}</p></div>
+        <a href="https://wa.me/?text=${waText}" target="_blank" class="btn sm wa" style="text-decoration:none;display:inline-flex;align-items:center;">WhatsApp</a>
+      </div>`;
+    }).join('') || '<p class="muted">Abhi tak koi daan nahi hai.</p>';
+
+    const { data: camps } = await sb.from('campaigns').select('*').order('id', { ascending: false });
+    const cList = camps || [];
+    document.getElementById('d-camp').innerHTML = '<option value="">General Welfare Fund</option>' + cList.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+    document.getElementById('campaigns-list').innerHTML = cList.map(c => {
+      const goal = Number(c.goal || 10000), raised = Number(c.raised || 0);
+      const pct = Math.min(100, Math.round((raised / goal) * 100));
+      return `<div class="card">
+        <div class="row"><h4>${c.title}</h4><strong>${pct}%</strong></div>
+        <div class="bar"><span style="width:${pct}%"></span></div>
+        <div class="row muted"><span>Jama: ₹${raised}</span><span>Target: ₹${goal}</span></div>
+      </div>`;
+    }).join('') || '<p class="muted">Koi campaign nahi hai.</p>';
+
+    const { data: mems } = await sb.from('members').select('*').order('id', { ascending: false });
+    document.getElementById('members-list').innerHTML = (mems || []).map(m => `<div class="card row">
+      <div><strong>${m.name}</strong><p class="muted">${m.phone || ''}</p></div>
+      <span class="badge" style="margin:0;">${m.role || 'Member'}</span>
+    </div>`).join('');
+
+    const { data: bens } = await sb.from('beneficiaries').select('*').order('id', { ascending: false });
+    document.getElementById('beneficiaries-list').innerHTML = (bens || []).map(b => `<div class="card">
+      <div class="row"><h4>${b.name}</h4><span class="badge" style="margin:0;">${b.status || 'Approved'}</span></div>
+      <p class="muted">${b.aid_details}</p>
+    </div>`).join('');
+
+    const { data: notifs } = await sb.from('notifications').select('*').order('id', { ascending: false });
+    document.getElementById('notifs-list').innerHTML = (notifs || []).map(n => `<div class="card">
+      <h4>🔔 ${n.title}</h4><p class="muted">${n.message}</p>
+    </div>`).join('');
+  }
+
+  document.getElementById('donateForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const amt = Number(document.getElementById('d-amount').value);
+    const name = document.getElementById('d-name').value;
+    const payId = document.getElementById('d-payid').value || 'UPI-' + Date.now().toString().slice(-6);
+    await sb.from('donations').insert([{
+      donor_name: name, phone: document.getElementById('d-phone').value,
+      amount: amt, payment_mode: payId
+    }]);
+    const waText = encodeURIComponent(`*Devbiz Welfare Foundation - 80G Daan Rasid*\nDaata: ${name}\nRashi: ₹${amt}\nRef ID: ${payId}\nAapke sahyog ke liye dhanyavaad!`);
+    const rBox = document.getElementById('receipt-area');
+    rBox.hidden = false;
+    rBox.innerHTML = `<h4>✅ Digital 80G Daan Rasid</h4>
+      <p><strong>Sanstha:</strong> Devbiz Welfare Foundation</p>
+      <p><strong>Daata:</strong> ${name}</p>
+      <p><strong>Rashi:</strong> ₹${amt}</p>
+      <p><strong>Ref ID:</strong> ${payId}</p>
+      <div class="row" style="margin-top:10px;">
+        <button onclick="window.print()" class="btn sm teal">Print / PDF</button>
+        <a href="https://wa.me/?text=${waText}" target="_blank" class="btn sm wa" style="text-decoration:none;display:inline-flex;align-items:center;">Share on WhatsApp</a>
+      </div>`;
+    loadData();
+  };
+
+  document.getElementById('add-camp-box').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('campaigns').insert([{ title: document.getElementById('c-title').value, goal: Number(document.getElementById('c-goal').value), raised: 0 }]);
+    toggleEl('add-camp-box'); e.target.reset(); loadData();
+  };
+
+  document.getElementById('memberForm').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('members').insert([{ name: document.getElementById('m-name').value, phone: document.getElementById('m-phone').value, role: document.getElementById('m-role').value }]);
+    e.target.reset(); loadData();
+  };
+
+  document.getElementById('add-ben-box').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('beneficiaries').insert([{ name: document.getElementById('b-name').value, phone: document.getElementById('b-phone').value, aid_details: document.getElementById('b-aid').value }]);
+    toggleEl('add-ben-box'); e.target.reset(); loadData();
+  };
+
+  document.getElementById('add-notif-box').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('notifications').insert([{ title: document.getElementById('n-title').value, message: document.getElementById('n-msg').value }]);
+    toggleEl('add-notif-box'); e.target.reset(); loadData();
+  };
+
+  initApp();
+</script>
+</body>
+</html>
