@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0F4C45">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F4C45">
 <title>Devbiz Welfare Foundation</title>
 <style>
   :root{--teal:#0F4C45;--ink:#14231F;--gold:#F2A900;--bg:#F3F6F4;--muted:#5B6B66;--line:#D5DEDA;--err:#B3261E;--ok:#1B6B3A}
@@ -16,89 +14,37 @@
   .badge.admin{background:#FFDAD6;color:#8C1D18}.badge.leader{background:#D1FADF;color:#054F31}
   .sec{padding:12px}.card{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}
   .row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
-  .stat{background:rgba(255,255,255,.12);padding:9px;border-radius:11px;margin-top:9px}
-  .stat strong{font-size:19px;color:var(--gold);display:block}
-  .mstat{background:rgba(255,255,255,.12);padding:6px;border-radius:8px;text-align:center}
-  .mstat strong{display:block;font-size:14px;color:var(--gold)}
-  form{display:grid;gap:8px}
-  input,select,textarea{font:inherit;width:100%;min-height:40px;padding:7px 10px;background:#fff;border:1.5px solid var(--line);border-radius:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+  .stat{background:rgba(255,255,255,.12);padding:9px;border-radius:11px;margin-top:9px}.stat strong{font-size:19px;color:var(--gold);display:block}
+  .mstat{background:rgba(255,255,255,.12);padding:6px;border-radius:8px;text-align:center}.mstat strong{display:block;font-size:14px;color:var(--gold)}
+  form{display:grid;gap:8px}input,select,textarea{font:inherit;width:100%;min-height:40px;padding:7px 10px;background:#fff;border:1.5px solid var(--line);border-radius:8px}
   .btn{font:inherit;font-weight:800;min-height:40px;border:0;border-radius:9px;cursor:pointer;background:var(--gold);color:var(--ink);width:100%;padding:0 10px}
-  .btn.teal{background:var(--teal);color:#fff}.btn.wa{background:#25D366;color:#fff}.btn.danger{background:var(--err);color:#fff}
-  .btn.sm{min-height:30px;font-size:12px;padding:0 9px;width:auto;border-radius:7px}
-  .muted{color:var(--muted);font-size:12px}.msg{font-size:13px;font-weight:700;color:var(--ok)}
-  .evimg{width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-top:5px}
+  .btn.teal{background:var(--teal);color:#fff}.btn.wa{background:#25D366;color:#fff}.btn.danger{background:var(--err);color:#fff}.btn.sm{min-height:30px;font-size:12px;padding:0 9px;width:auto;border-radius:7px}
+  .muted{color:var(--muted);font-size:12px}.msg{font-size:13px;font-weight:700;color:var(--ok)}.evimg{width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-top:5px}
   .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1.5px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 8px;z-index:20}
-  .nav button{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center}
-  .nav button.active{color:var(--teal);font-weight:800}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:12px;z-index:50}
-  .mcard{background:#fff;width:100%;max-width:410px;border-radius:14px;padding:14px}
+  .nav button{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center}.nav button.active{color:var(--teal);font-weight:800}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:12px;z-index:50}.mcard{background:#fff;width:100%;max-width:410px;border-radius:14px;padding:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="row">
-      <div class="row" style="gap:8px;">
-        <div class="logo"><b>DW</b></div>
-        <div><p style="font-size:11px;color:#CFE3DE;">Namaste,</p><h3 id="u-name">Devbiz Foundation</h3></div>
-      </div>
-      <div class="row" style="gap:5px;">
-        <button type="button" onclick="openTab('notifs')" class="btn sm" style="background:rgba(255,255,255,.18);color:#fff;">🔔</button>
-        <button type="button" id="btn-auth" onclick="openTab('auth')" class="btn sm">Login</button>
-      </div>
-    </div>
+    <div class="row"><div class="row" style="gap:8px;"><div class="logo"><b>DW</b></div><div><p style="font-size:11px;color:#CFE3DE;">Namaste,</p><h3 id="u-name">Devbiz Foundation</h3></div></div><div class="row" style="gap:5px;"><button type="button" onclick="openTab('notifs')" class="btn sm" style="background:rgba(255,255,255,.18);color:#fff;">🔔</button><button type="button" id="btn-auth" onclick="openTab('auth')" class="btn sm">Login</button></div></div>
     <span id="u-role" class="badge">GUEST VISITOR</span>
-    <div class="stat row">
-      <div><span style="font-size:11px;color:#CFE3DE;">Kul Daan (Total Fund)</span><strong id="tot-fund">₹0</strong></div>
-      <button type="button" onclick="openTab('donate')" class="btn sm">+ Daan Karein</button>
-    </div>
+    <div class="stat row"><div><span style="font-size:11px;color:#CFE3DE;">Kul Daan (Total Fund)</span><strong id="tot-fund">₹0</strong></div><button type="button" onclick="openTab('donate')" class="btn sm">+ Daan Karein</button></div>
   </header>
-
   <section class="sec">
     <div id="v-home" class="view">
-      <div id="leader-box" class="card" style="border-color:var(--teal);background:#F0F9F6;" hidden>
-        <div class="row"><div><span class="badge leader" id="ld-badge">PADADHIKARI</span><h4 id="ld-area" style="margin-top:3px;"></h4></div><button type="button" onclick="openId(myLeader.id)" class="btn sm teal">🪪 ID</button></div>
-        <p class="muted" style="margin-top:4px;">Gopniya Pad Anudan: <b id="ld-anu">₹0</b> • Valid: <b id="ld-val">31-03-2027</b></p>
-      </div>
-      <div id="ev-box" class="card" hidden>
-        <div class="row"><h4>📸 Event Photo Post</h4><button type="button" onclick="document.getElementById('f-ev').hidden=!document.getElementById('f-ev').hidden" class="btn sm teal">+ Photo</button></div>
-        <form id="f-ev" style="margin-top:8px;" hidden><input id="ev-t" placeholder="Karyakram naam" required><input id="ev-l" placeholder="Sthan / Zila" required><input id="ev-f" type="file" accept="image/*" required><button type="submit" class="btn sm teal">Publish</button></form>
-      </div>
-      <div class="grid2">
-        <button type="button" class="card" onclick="openTab('donate')" style="text-align:left;margin:0;"><h4>💝 Daan & 80G</h4><p class="muted">UPI QR & Rasid</p></button>
-        <button type="button" class="card" onclick="openTab('sangathan')" style="text-align:left;margin:0;"><h4>🪪 Sangathan</h4><p class="muted">Padadhikari & ID</p></button>
-        <button type="button" class="card" onclick="openTab('campaigns')" style="text-align:left;margin:0;"><h4>🎯 Abhiyan</h4><p class="muted">Campaigns</p></button>
-        <button type="button" class="card" onclick="openTab('sahayata')" style="text-align:left;margin:0;"><h4>🤝 Sahayata</h4><p class="muted">Madad aavedan</p></button>
-      </div>
-      <h4 style="margin-bottom:5px;">📸 Hamara Karya</h4><div id="list-ev"></div>
-      <h4 style="margin:9px 0 5px;">🙏 Haal ke Daan</h4><div id="list-don"></div>
+      <div id="leader-box" class="card" style="border-color:var(--teal);background:#F0F9F6;" hidden><div class="row"><div><span class="badge leader" id="ld-badge">PADADHIKARI</span><h4 id="ld-area" style="margin-top:3px;"></h4></div><button type="button" onclick="openId(myLeader.id)" class="btn sm teal">🪪 ID</button></div><p class="muted" style="margin-top:4px;">Gopniya Pad Anudan: <b id="ld-anu">₹0</b> • Valid: <b id="ld-val">31-03-2027</b></p></div>
+      <div id="ev-box" class="card" hidden><div class="row"><h4>📸 Event Photo Post</h4><button type="button" onclick="document.getElementById('f-ev').hidden=!document.getElementById('f-ev').hidden" class="btn sm teal">+ Photo</button></div><form id="f-ev" style="margin-top:8px;" hidden><input id="ev-t" placeholder="Karyakram naam" required><input id="ev-l" placeholder="Sthan / Zila" required><input id="ev-f" type="file" accept="image/*" required><button type="submit" class="btn sm teal">Publish</button></form></div>
+      <div class="grid2"><button type="button" class="card" onclick="openTab('donate')" style="text-align:left;margin:0;"><h4>💝 Daan & 80G</h4><p class="muted">UPI QR & Rasid</p></button><button type="button" class="card" onclick="openTab('sangathan')" style="text-align:left;margin:0;"><h4>🪪 Sangathan</h4><p class="muted">Padadhikari & ID</p></button><button type="button" class="card" onclick="openTab('campaigns')" style="text-align:left;margin:0;"><h4>🎯 Abhiyan</h4><p class="muted">Campaigns</p></button><button type="button" class="card" onclick="openTab('sahayata')" style="text-align:left;margin:0;"><h4>🤝 Sahayata</h4><p class="muted">Madad aavedan</p></button></div>
+      <h4 style="margin-bottom:5px;">📸 Hamara Karya</h4><div id="list-ev"></div><h4 style="margin:9px 0 5px;">🙏 Haal ke Daan</h4><div id="list-don"></div>
     </div>
-
-    <div id="v-auth" class="view" hidden>
-      <div class="grid2">
-        <button type="button" onclick="document.getElementById('f-login').hidden=false;document.getElementById('f-signup').hidden=true" class="btn sm teal">Login</button>
-        <button type="button" onclick="document.getElementById('f-login').hidden=true;document.getElementById('f-signup').hidden=false" class="btn sm">Naya Account</button>
-      </div>
-      <form id="f-login" class="card"><input id="l-email" type="email" placeholder="Email" required><input id="l-pass" type="password" placeholder="Password" required><div id="l-msg" class="msg" style="color:var(--err);"></div><button class="btn" type="submit">Login Karein</button></form>
-      <form id="f-signup" class="card" hidden><input id="s-name" placeholder="Poora Naam" required><input id="s-phone" type="tel" placeholder="Mobile Number" required><input id="s-email" type="email" placeholder="Email" required><input id="s-pass" type="password" placeholder="Password (min 6)" minlength="6" required><select id="s-role" onchange="document.getElementById('acode').hidden=this.value!=='admin'"><option value="donor">Member / Donor</option><option value="admin">Admin</option></select><input id="acode" type="password" placeholder="Admin Passcode" hidden><div id="s-msg" class="msg" style="color:var(--err);"></div><button class="btn" type="submit">Account Banayein</button></form>
-    </div>
-
-    <div id="v-donate" class="view" hidden>
-      <h4 style="margin-bottom:7px;">💝 Daan & 80G Rasid</h4>
-      <form id="f-don" class="card"><input id="d-name" placeholder="Daata ka Naam" required><input id="d-phone" type="tel" placeholder="Mobile Number" required><input id="d-pan" placeholder="PAN (80G Optional)" maxlength="10"><input id="d-amt" type="number" value="500" min="1" oninput="setQr()" required><select id="d-camp"><option value="">General Welfare Fund</option></select><div style="text-align:center;background:#F7FAF9;padding:8px;border-radius:8px;"><img id="upi-qr" style="width:130px;height:130px;"><p class="muted" id="upi-txt">UPI: devbiz@upi</p><a id="upi-btn" href="#" class="btn sm teal" style="display:inline-flex;align-items:center;margin-top:4px;text-decoration:none;">📲 Pay UPI App</a></div><button type="submit" class="btn">Daan Darj & 80G Rasid</button></form>
-      <div id="r-box" class="card" style="border:2px dashed var(--gold);background:#FFFDF5;" hidden><b>DEVBIZ WELFARE FOUNDATION — 80G RASID</b><p id="r-body" style="margin-top:5px;font-size:13px;"></p><div class="row" style="margin-top:7px;"><button type="button" onclick="shareWa()" class="btn sm wa">WhatsApp</button><button type="button" onclick="window.print()" class="btn sm teal">Print/PDF</button></div></div>
-    </div>
-
+    <div id="v-auth" class="view" hidden><div class="grid2"><button type="button" onclick="document.getElementById('f-login').hidden=false;document.getElementById('f-signup').hidden=true" class="btn sm teal">Login</button><button type="button" onclick="document.getElementById('f-login').hidden=true;document.getElementById('f-signup').hidden=false" class="btn sm">Naya Account</button></div><form id="f-login" class="card"><input id="l-email" type="email" placeholder="Email" required><input id="l-pass" type="password" placeholder="Password" required><div id="l-msg" class="msg" style="color:var(--err);"></div><button class="btn" type="submit">Login Karein</button></form><form id="f-signup" class="card" hidden><input id="s-name" placeholder="Poora Naam" required><input id="s-phone" type="tel" placeholder="Mobile Number" required><input id="s-email" type="email" placeholder="Email" required><input id="s-pass" type="password" placeholder="Password (min 6)" minlength="6" required><select id="s-role" onchange="document.getElementById('acode').hidden=this.value!=='admin'"><option value="donor">Member / Donor</option><option value="admin">Admin</option></select><input id="acode" type="password" placeholder="Admin Passcode" hidden><div id="s-msg" class="msg" style="color:var(--err);"></div><button class="btn" type="submit">Account Banayein</button></form></div>
+    <div id="v-donate" class="view" hidden><h4 style="margin-bottom:7px;">💝 Daan & 80G Rasid</h4><form id="f-don" class="card"><input id="d-name" placeholder="Daata ka Naam" required><input id="d-phone" type="tel" placeholder="Mobile Number" required><input id="d-pan" placeholder="PAN (80G Optional)" maxlength="10"><input id="d-amt" type="number" value="500" min="1" oninput="setQr()" required><select id="d-camp"><option value="">General Welfare Fund</option></select><div style="text-align:center;background:#F7FAF9;padding:8px;border-radius:8px;"><img id="upi-qr" style="width:130px;height:130px;"><p class="muted" id="upi-txt">UPI: devbiz@upi</p><a id="upi-btn" href="#" class="btn sm teal" style="display:inline-flex;align-items:center;margin-top:4px;text-decoration:none;">📲 Pay UPI App</a></div><button type="submit" class="btn">Daan Darj & 80G Rasid</button></form><div id="r-box" class="card" style="border:2px dashed var(--gold);background:#FFFDF5;" hidden><b>DEVBIZ WELFARE FOUNDATION — 80G RASID</b><p id="r-body" style="margin-top:5px;font-size:13px;"></p><div class="row" style="margin-top:7px;"><button type="button" onclick="shareWa()" class="btn sm wa">WhatsApp</button><button type="button" onclick="window.print()" class="btn sm teal">Print/PDF</button></div></div></div>
     <div id="v-campaigns" class="view" hidden><h4>🎯 Abhiyan</h4><div id="list-camp"></div></div>
-    <div id="v-sangathan" class="view" hidden>
-      <div class="row" style="margin-bottom:7px;"><h4>🪪 Sangathan</h4><select id="f-lvl" onchange="renderSang()" style="width:auto;min-height:30px;font-size:12px;"><option value="ALL">All</option><option>State</option><option>District</option><option>Block</option><option>Panchayat</option><option>Club</option></select></div>
-      <div id="list-sang"></div>
-    </div>
+    <div id="v-sangathan" class="view" hidden><div class="row" style="margin-bottom:7px;"><h4>🪪 Sangathan</h4><select id="f-lvl" onchange="renderSang()" style="width:auto;min-height:30px;font-size:12px;"><option value="ALL">All</option><option>State</option><option>District</option><option>Block</option><option>Panchayat</option><option>Club</option></select></div><div id="list-sang"></div></div>
     <div id="v-sahayata" class="view" hidden><h4>🤝 Sahayata</h4><form id="f-help" class="card"><input id="h-name" placeholder="Naam" required><input id="h-phone" placeholder="Mobile" required><select id="h-type"><option>Medical</option><option>Shiksha</option><option>Ration</option></select><textarea id="h-note" placeholder="Vivaran" rows="2" required></textarea><button type="submit" class="btn teal">Bhejein</button></form><div id="list-help"></div></div>
     <div id="v-notifs" class="view" hidden><h4>🔔 Suchna</h4><div id="list-not"></div></div>
-
     <div id="v-admin" class="view" hidden>
       <h4 style="margin-bottom:7px;">🛡️ Admin Control</h4>
-      <div class="card" style="background:var(--teal);color:#fff;">
