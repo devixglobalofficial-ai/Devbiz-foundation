@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F4C45">
+<meta name="color-scheme" content="light only">
+<title>Devbiz Welfare Foundation</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    color-scheme: light only;
+    --teal: #0F4C45; --ink: #14231F; --marigold: #F2A900;
+    --paper: #F3F6F4; --muted: #5B6B66; --line: #D5DEDA;
+    --track: #DCE6E2; --err: #B3261E; --ok: #1B6B3A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #F3F6F4 !important; color: #14231F !important;
+    font-size: 16px; line-height: 1.45;
+  }
+  .screen { max-width: 480px; margin: 0 auto; min-height: 100vh; display: none; flex-direction: column; }
+  .screen.on { display: flex; }
+
+  .hero, .home-top {
+    background: #0F4C45 !important; color: #ffffff !important;
+    padding: 24px 18px 28px; border-radius: 0 0 28px 28px;
+  }
+  .mark {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: #F2A900; color: #14231F;
+    display: grid; place-items: center; font-weight: 800; font-size: 26px; margin-bottom: 14px;
+  }
+  .hero h1 { font-size: 26px; font-weight: 800; line-height: 1.15; }
+  .hero p, .hello { color: #CFE3DE; font-size: 14px; margin-top: 3px; }
+  .home-top h2 { font-size: 23px; font-weight: 800; }
+  .badge {
+    display: inline-block; padding: 3px 10px;
+    background: #F2A900; color: #14231F;
+    border-radius: 999px; font-weight: 700; font-size: 12px;
+  }
+  .badge.admin { background: #FF5252; color: #fff; }
+
+  .panel { padding: 18px 16px 98px; flex: 1; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: #E4EBE8; border-radius: 12px; padding: 4px; margin-bottom: 16px; }
+  .tabs button { font: inherit; font-weight: 600; border: 0; background: transparent; color: #5B6B66; padding: 10px; border-radius: 9px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: #ffffff; color: #14231F; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  form { display: grid; gap: 12px; }
+  .field { display: grid; gap: 4px; }
+  .field label { font-weight: 600; font-size: 14px; }
+  input, select, textarea {
+    font: inherit; width: 100%; min-height: 44px; padding: 9px 12px;
+    background: #ffffff !important; color: #14231F !important; border: 1.5px solid #D5DEDA; border-radius: 12px;
+  }
+  .btn {
+    font: inherit; font-weight: 800; font-size: 16px; min-height: 48px;
+    border: 0; border-radius: 14px; cursor: pointer;
+    background: #F2A900; color: #14231F; width: 100%;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+  }
+  .btn.teal { background: #0F4C45; color: #ffffff; }
+  .btn.wa { background: #25D366; color: #ffffff; }
+  .btn.danger { background: #B3261E; color: #ffffff; }
+  .btn.sm { min-height: 36px; font-size: 13px; padding: 0 12px; width: auto; border-radius: 10px; }
+  .btn.quiet { background: transparent; border: 1.5px solid #14231F; color: #14231F; }
+  .msg { font-size: 14px; font-weight: 600; min-height: 18px; }
+  .msg.err { color: #B3261E; } .msg.ok { color: #1B6B3A; }
+
+  .card {
+    background: #ffffff !important; color: #14231F !important; border: 1.5px solid #D5DEDA;
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  }
+  .card h4 { font-size: 17px; font-weight: 800; }
+  .muted { color: #5B6B66; font-size: 13px; }
+  .bar { margin: 8px 0 6px; height: 9px; border-radius: 99px; background: #DCE6E2; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: #F2A900; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .stat-box { background: rgba(255,255,255,0.12); padding: 10px; border-radius: 12px; text-align: center; }
+  .stat-box strong { font-size: 19px; display: block; color: #F2A900; }
+  .stat-box span { font-size: 11px; color: #CFE3DE; }
+
+  .qr-box {
+    text-align: center; background: #F8FAF9; border: 1.5px dashed #0F4C45;
+    border-radius: 14px; padding: 12px; margin: 10px 0;
+  }
+  .qr-box img { width: 170px; height: 170px; border-radius: 10px; border: 4px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+
+  .receipt-sheet {
+    background: #FFFDF7; border: 2px solid #0F4C45;
+    padding: 18px; border-radius: 16px; margin-top: 14px;
+  }
+  .receipt-head { border-bottom: 2px dashed #F2A900; padding-bottom: 10px; margin-bottom: 10px; text-align: center; }
+
+  .id-card {
+    background: linear-gradient(135deg, #0F4C45 0%, #196B61 100%);
+    color: #fff; border-radius: 18px; padding: 18px; margin-top: 12px;
+    border: 2px solid #F2A900;
+  }
+  .id-body { background: #fff; color: #14231F; border-radius: 12px; padding: 14px; margin-top: 12px; }
+
+  .nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px; background: #ffffff !important;
+    border-top: 1.5px solid #D5DEDA; display: flex; justify-content: space-around;
+    padding: 8px 4px calc(env(safe-area-inset-bottom) + 8px); z-index: 20;
+  }
+  .nav button {
+    border: 0; background: none; font: inherit; font-size: 11px; font-weight: 600;
+    color: #5B6B66; display: flex; flex-direction: column; align-items: center; cursor: pointer;
+  }
+  .nav button.active { color: #0F4C45; font-weight: 800; }
+  .nav button span:first-child { font-size: 19px; }
+
+  @media print {
+    body * { visibility: hidden; }
+    .print-target, .print-target * { visibility: visible; }
+    .print-target { position: fixed; left: 0; top: 0; width: 100%; border: 2px solid #0F4C45 !important; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loading" class="screen on" style="justify-content:center;align-items:center;"><strong>Ruko, app khul raha hai…</strong></div>
+
+<!-- 1. AUTH SCREEN -->
+<main id="auth" class="screen">
+  <header class="hero">
+    <div class="mark">D</div>
+    <h1>Devbiz Welfare Foundation</h1>
+    <p>Har daan aur sangathan ka hisaab, aapke phone par.</p>
+  </header>
+  <section class="panel">
+    <div class="tabs">
+      <button type="button" id="tab-login" aria-selected="true" onclick="switchAuth('login')">Login</button>
+      <button type="button" id="tab-signup" aria-selected="false" onclick="switchAuth('signup')">Naya account</button>
+    </div>
+
+    <form id="form-login">
+      <div class="field"><label>Email</label><input id="l-email" type="email" required></div>
+      <div class="field"><label>Password</label><input id="l-pass" type="password" required></div>
+      <div id="l-msg" class="msg"></div>
+      <button class="btn" type="submit">Login karo</button>
+    </form>
+
+    <form id="form-signup" hidden>
+      <div class="field"><label>Poora naam</label><input id="s-name" type="text" required></div>
+      <div class="field"><label>Mobile number</label><input id="s-phone" type="tel" maxlength="14" required></div>
+      <div class="field"><label>Email</label><input id="s-email" type="email" required></div>
+      <div class="field"><label>Password (min 6 akshar)</label><input id="s-pass" type="password" minlength="6" required></div>
+      <div class="field">
+        <label>Aap kaise judna chahte hain?</label>
+        <select id="s-role" onchange="document.getElementById('admin-code-box').hidden = (this.value !== 'admin')">
+          <option value="donor">Donor: daan dena chahta/chahti hoon</option>
+          <option value="member">Member: sadasya / padadhikari</option>
+          <option value="admin">Admin / Staff Control</option>
+        </select>
+      </div>
+      <div id="admin-code-box" class="field" hidden>
+        <label>Admin Passcode (Code: DEVBIZ2026)</label>
+        <input id="s-code" type="password" placeholder="DEVBIZ2026">
+      </div>
+      <div id="s-msg" class="msg"></div>
+      <button class="btn" type="submit">Account banao</button>
+    </form>
+  </section>
+</main>
+
+<!-- MAIN APP CONTAINER -->
+<main id="app" class="screen">
+  <header class="home-top">
+    <div class="row">
+      <div>
+        <p class="hello" data-t="namaste">Namaste,</p>
+        <h2 id="u-name">Sadasya</h2>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button onclick="toggleLang()" id="lang-btn" class="btn sm" style="background:rgba(255,255,255,0.18);color:#fff;">EN</button>
+        <button onclick="openTab('notifs')" class="btn sm" style="background:rgba(255,255,255,0.18);color:#fff;">🔔</button>
+        <button onclick="logout()" class="btn sm danger">Logout</button>
+      </div>
+    </div>
+    <span id="u-role" class="badge" style="margin-top:8px;">MEMBER</span>
+
+    <div class="grid3">
+      <div class="stat-box"><span data-t="tot_don">Kul Daan</span><strong id="tot-fund">₹0</strong></div>
+      <div class="stat-box"><span data-t="tot_exp">Kul Kharch</span><strong id="tot-exp" style="color:#FFB4AB;">₹0</strong></div>
+      <div class="stat-box"><span data-t="net_bal">Net Balance</span><strong id="net-bal" style="color:#80E27E;">₹0</strong></div>
+    </div>
+  </header>
+
+  <section class="panel">
+    <!-- 2. HOME DASHBOARD -->
+    <div id="view-home" class="view">
+      <div class="grid2">
+        <button class="card" onclick="openTab('donate')" style="text-align:left;cursor:pointer;border-color:#F2A900;"><h4>💝 Naya Daan</h4><p class="muted">UPI QR & 80G Receipt</p></button>
+        <button class="card" onclick="openTab('mydonations')" style="text-align:left;cursor:pointer;"><h4>🧾 80G Receipt</h4><p class="muted">Mere daan aur rasid</p></button>
+        <button class="card" onclick="openTab('members')" style="text-align:left;cursor:pointer;"><h4>🪪 Sangathan</h4><p class="muted">State se Club tak ID</p></button>
+        <button class="card" onclick="openTab('beneficiaries')" style="text-align:left;cursor:pointer;"><h4>🤝 Sahayata</h4><p class="muted">Madad aavedan / list</p></button>
+      </div>
+      <h3 style="margin-bottom:10px;">Haal ke Daan (Recent)</h3>
+      <div id="home-donations"></div>
+    </div>
+
+    <!-- 3. DONATE & LIVE UPI QR + CLEAN 80G PDF -->
+    <div id="view-donate" class="view" hidden>
+      <h3 style="margin-bottom:10px;">Naya Daan (UPI QR & 80G)</h3>
+      <form id="donateForm" class="card">
+        <div class="field"><label>Daata ka Naam</label><input id="d-name" required></div>
+        <div class="field"><label>Mobile Number</label><input id="d-phone" type="tel" required></div>
+        <div class="field"><label>PAN Number (80G ke liye - Optional)</label><input id="d-pan" placeholder="ABCDE1234F" style="text-transform:uppercase;"></div>
+        <div class="field"><label>Rashi (₹ Amount)</label><input id="d-amount" type="number" min="1" value="500" oninput="updateQR()" required></div>
+        <div class="field"><label>Abhiyan Chunein (Campaign)</label><select id="d-camp"><option value="">General Welfare Fund</option></select></div>
+
+        <div class="qr-box">
+          <p style="font-weight:800;color:#0F4C45;margin-bottom:6px;">Scan & Pay via Any UPI App</p>
+          <img id="upi-qr-img" src="" alt="UPI QR Code">
+          <p class="muted" id="upi-id-label" style="margin-top:6px;">UPI ID: devbiz@upi</p>
+          <a id="upi-pay-link" href="#" class="btn sm teal" style="margin-top:8px;">📲 Open GPay / PhonePe / Paytm</a>
+        </div>
+
+        <div class="field"><label>Payment ke baad UPI Ref / UTR ID dalein</label><input id="d-payid" placeholder="e.g. 432198765432" required></div>
+        <button type="submit" class="btn">Daan Jama Karein & 80G Rasid Paayein</button>
+      </form>
+      <div id="receipt-area" class="receipt-sheet print-target" hidden></div>
+    </div>
+
+    <!-- 4. MY DONATIONS -->
+    <div id="view-mydonations" class="view" hidden>
+      <h3 style="margin-bottom:12px;">Daan Itihas & 80G Receipt</h3>
+      <div id="all-donations"></div>
+    </div>
+
+    <!-- 5. CAMPAIGNS -->
+    <div id="view-campaigns" class="view" hidden>
+      <h3 style="margin-bottom:12px;">Active Campaigns</h3>
+      <div id="campaigns-list"></div>
+    </div>
+
+    <!-- 6. SANGATHAN (5-LEVEL HIERARCHY + DIGITAL ID CARD) -->
+    <div id="view-members" class="view" hidden>
+      <div class="row" style="margin-bottom:10px;">
+        <h3>Sangathan & Padadhikari</h3>
+        <select id="filter-level" onchange="renderMembers()" style="width:auto;min-height:36px;padding:4px 8px;font-size:13px;">
+          <option value="ALL">Sabhi Star (All)</option>
+          <option value="State">State (राज्य)</option>
+          <option value="District">District (जिला)</option>
+          <option value="Block">Block (प्रखंड)</option>
+          <option value="Panchayat">Panchayat (पंचायत)</option>
+          <option value="Club">Club (क्लब)</option>
+        </select>
+      </div>
+      <div id="id-card-modal" hidden></div>
+      <div id="members-list"></div>
+    </div>
+
+    <!-- 7. SAHAYATA / BENEFICIARIES -->
+    <div id="view-beneficiaries" class="view" hidden>
+      <h3 style="margin-bottom:10px;">Sahayata Aavedan (Help Request)</h3>
+      <form id="helpReqForm" class="card">
+        <input id="b-name" placeholder="Aavedak / Labharthi ka Naam" required>
+        <input id="b-phone" type="tel" placeholder="Mobile Number" required>
+        <input id="b-aid" placeholder="Madad ka vivaran (e.g. Medical ₹5000, Shiksha)" required>
+        <button type="submit" class="btn teal">Sahayata Aavedan Bhejein</button>
+      </form>
+      <h4 style="margin:14px 0 8px;">Sahayata Suchi (List)</h4>
+      <div id="beneficiaries-list"></div>
+    </div>
+
+    <!-- 8. NOTIFICATIONS -->
+    <div id="view-notifs" class="view" hidden>
+      <h3 style="margin-bottom:12px;">Sanstha Suchna (Notifications)</h3>
+      <div id="notifs-list"></div>
+    </div>
+
+    <!-- 9. ADMIN CONTROL PANEL -->
+    <div id="view-admin" class="view" hidden>
+      <h3 style="margin-bottom:12px;color:#B3261E;">🛡️ Admin Control Panel</h3>
+
+      <!-- Assign 5-Level Position -->
+      <div class="card">
+        <h4>1. Pad Niyukti (State -> Club Position)</h4>
+        <form id="assignForm" style="margin-top:10px;">
+          <input id="m-name" placeholder="Padadhikari ka Poora Naam" required>
+          <input id="m-phone" type="tel" placeholder="Mobile Number" required>
+          <div class="grid2" style="margin:0;">
+            <select id="m-level">
+              <option value="State">State (राज्य)</option>
+              <option value="District">District (जिला)</option>
+              <option value="Block">Block (प्रखंड)</option>
+              <option value="Panchayat">Panchayat (पंचायत)</option>
+              <option value="Club">Club (क्लब)</option>
+            </select>
+            <select id="m-pos">
+              <option value="President (अध्यक्ष)">President (अध्यक्ष)</option>
+              <option value="Secretary (सचिव)">Secretary (सचिव)</option>
+              <option value="Treasurer (कोषाध्यक्ष)">Treasurer (कोषाध्यक्ष)</option>
+              <option value="In-Charge (प्रभारी)">In-Charge (प्रभारी)</option>
+              <option value="Member (सदस्य)">Member (सदस्य)</option>
+            </select>
+          </div>
+          <div class="grid2" style="margin:0;">
+            <input id="m-state" value="Jharkhand" placeholder="State (राज्य)">
+            <input id="m-dist" placeholder="District (जिला)">
+          </div>
+          <div class="grid2" style="margin:0;">
+            <input id="m-block" placeholder="Block (प्रखंड)">
+            <input id="m-panch" placeholder="Panchayat (पंचायत)">
+          </div>
+          <input id="m-club" placeholder="Club / Gram Ikai ka Naam">
+          <button type="submit" class="btn teal">Pad Niyukt Karein & ID Banayein</button>
+        </form>
+      </div>
+
+      <!-- Add Expense -->
+      <div class="card">
+        <h4>2. Naya Kharch Jodein (Add Expense)</h4>
+        <form id="expForm" style="margin-top:10px;">
+          <input id="e-title" placeholder="Kharch ka kaaran (e.g. Ration, Medical)" required>
+          <input id="e-amount" type="number" min="1" placeholder="Kharch Rashi (₹)" required>
+          <input id="e-notes" placeholder="Bill / Vivaran">
+          <button type="submit" class="btn danger">Kharch Save Karein</button>
+        </form>
+        <div id="expenses-list" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Create Campaign -->
+      <div class="card">
+        <h4>3. Naya Abhiyan (New Campaign)</h4>
+        <form id="add-camp-box" style="margin-top:10px;">
+          <input id="c-title" placeholder="Abhiyan ka naam (e.g. Shiksha)" required>
+          <input id="c-goal" type="number" placeholder="Target Rashi (₹)" required>
+          <button type="submit" class="btn teal">Campaign Publish Karein</button>
+        </form>
+      </div>
+
+      <!-- Meeting Attendance -->
+      <div class="card">
+        <h4>4. Meeting Attendance (Upasthiti)</h4>
+        <form id="attForm" style="margin-top:10px;">
+          <input id="att-title" placeholder="Meeting Topic & Place (e.g. Ranchi Baithak)" required>
+          <input id="att-names" placeholder="Upasthit Sadasyon ke Naam (comma se)" required>
+          <button type="submit" class="btn wa">Attendance Report WhatsApp Karein</button>
+        </form>
+      </div>
+
+      <!-- Send Notification -->
+      <div class="card">
+        <h4>5. Sabko Suchna Bhejein (Alert)</h4>
+        <form id="add-notif-box" style="margin-top:10px;">
+          <input id="n-title" placeholder="Suchna ka Title" required>
+          <textarea id="n-msg" placeholder="Sandesh likhein..." required></textarea>
+          <button type="submit" class="btn">Notification Post Karein</button>
+        </form>
+      </div>
+
+      <!-- Foundation Settings -->
+      <div class="card">
+        <h4>6. Sanstha Settings (UPI & 80G PAN)</h4>
+        <form id="settingsForm" style="margin-top:10px;">
+          <div class="field"><label>Sanstha UPI ID</label><input id="set-upi" placeholder="devbiz@upi" required></div>
+          <div class="field"><label>80G / 12A Reg. & Address</label><input id="set-reg" placeholder="80G/12A Reg • Ranchi, Jharkhand" required></div>
+          <div class="field"><label>Sanstha PAN Number</label><input id="set-pan" placeholder="AAABD0000A" required></div>
+          <button type="submit" class="btn teal">Settings Save Karein</button>
+        </form>
+      </div>
+
+      <!-- Reset Test Data -->
+      <div class="card" style="border-color:#B3261E;">
+        <h4 style="color:#B3261E;">7. Final Launch Cleanup</h4>
+        <p class="muted" style="margin:6px 0 10px;">Testing poori hone ke baad saara test data ek click me saaf karein.</p>
+        <button onclick="resetTestData()" class="btn danger">🗑️ Reset All Test Data</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <button id="nav-home" class="active" onclick="openTab('home')"><span>🏠</span><span>Home</span></button>
+    <button id="nav-donate" onclick="openTab('donate')"><span>💝</span><span>Donate</span></button>
+    <button id="nav-campaigns" onclick="openTab('campaigns')"><span>🎯</span><span>Abhiyan</span></button>
+    <button id="nav-members" onclick="openTab('members')"><span>🪪</span><span>Sangathan</span></button>
+    <button id="nav-admin" onclick="openTab('admin')" hidden><span>🛡️</span><span>Admin</span></button>
+  </nav>
+</main>
+
+<script>
+  const SUPABASE_URL = 'https://xjyppghtqekcorfgdzkj.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_poXL93K12GJxmpTzDbHB_g_Pmabw2zX';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let isAdmin = false, lang = 'hi', allMembers = [];
+  let appSettings = { upi_id: 'devbiz@upi', reg_no: '80G/12A Reg. • Ranchi, Jharkhand', pan_no: 'AAABD0000A' };
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+  }
+  function switchAuth(mode) {
+    document.getElementById('tab-login').setAttribute('aria-selected', mode === 'login');
+    document.getElementById('tab-signup').setAttribute('aria-selected', mode === 'signup');
+    document.getElementById('form-login').hidden = mode !== 'login';
+    document.getElementById('form-signup').hidden = mode !== 'signup';
+  }
+  function openTab(tab) {
+    document.querySelectorAll('.view').forEach(v => v.hidden = true);
+    document.getElementById('view-' + tab).hidden = false;
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    const activeBtn = document.getElementById('nav-' + tab);
+    if (activeBtn) activeBtn.classList.add('active');
+    if (tab === 'donate') updateQR();
+  }
+  function toggleLang() {
+    lang = lang === 'hi' ? 'en' : 'hi';
+    document.getElementById('lang-btn').textContent = lang === 'hi' ? 'EN' : 'हिं';
+    const dict = {
+      hi: { namaste: 'Namaste,', tot_don: 'Kul Daan', tot_exp: 'Kul Kharch', net_bal: 'Net Balance' },
+      en: { namaste: 'Welcome,', tot_don: 'Total Fund', tot_exp: 'Expenses', net_bal: 'Net Balance' }
+    };
+    document.querySelectorAll('[data-t]').forEach(el => el.textContent = dict[lang][el.getAttribute('data-t')]);
+  }
+
+  function updateQR() {
+    const amt = document.getElementById('d-amount').value || 500;
+    const upiUri = `upi://pay?pa=${encodeURIComponent(appSettings.upi_id)}&pn=${encodeURIComponent('Devbiz Welfare Foundation')}&am=${amt}&cu=INR`;
+    document.getElementById('upi-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
+    document.getElementById('upi-id-label').textContent = `UPI ID: ${appSettings.upi_id} • Amount: ₹${amt}`;
+    document.getElementById('upi-pay-link').href = upiUri;
+  }
+
+  document.getElementById('form-login').onsubmit = async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('l-msg'); msg.textContent = 'Login ho raha hai...';
+    const { error } = await sb.auth.signInWithPassword({
+      email: document.getElementById('l-email').value,
+      password: document.getElementById('l-pass').value
+    });
+    if (error) { msg.className = 'msg err'; msg.textContent = error.message; }
+    else { initApp(); }
+  };
+
+  document.getElementById('form-signup').onsubmit = async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('s-msg');
+    const role = document.getElementById('s-role').value;
+    if (role === 'admin' && document.getElementById('s-code').value !== 'DEVBIZ2026') {
+      msg.className = 'msg err'; msg.textContent = 'Galat Admin Passcode! (Code: DEVBIZ2026)'; return;
+    }
+    msg.textContent = 'Account ban raha hai...';
+    const { error } = await sb.auth.signUp({
+      email: document.getElementById('s-email').value,
+      password: document.getElementById('s-pass').value,
+      options: { data: {
+        name: document.getElementById('s-name').value,
+        phone: document.getElementById('s-phone').value,
+        role: role
+      }}
+    });
+    if (error) { msg.className = 'msg err'; msg.textContent = error.message; }
+    else { msg.className = 'msg ok'; msg.textContent = 'Account ban gaya!'; initApp(); }
+  };
+
+  async function logout() { await sb.auth.signOut(); showScreen('auth'); }
+
+  async function initApp() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { showScreen('auth'); return; }
+    const meta = session.user.user_metadata || {};
+    const role = (meta.role || 'member').toLowerCase();
+    isAdmin = (role === 'admin' || role === 'staff');
+
+    document.getElementById('u-name').textContent = meta.name || session.user.email;
+    const roleBadge = document.getElementById('u-role');
+    roleBadge.textContent = role.toUpperCase();
+    roleBadge.className = isAdmin ? 'badge admin' : 'badge';
+    document.getElementById('nav-admin').hidden = !isAdmin;
+
+    document.getElementById('d-name').value = meta.name || '';
+    document.getElementById('d-phone').value = meta.phone || '';
+    showScreen('app');
+    loadData();
+  }
+
+  async function loadData() {
+    // Settings
+    const { data: sets } = await sb.from('settings').select('*').eq('id', 1).maybeSingle();
+    if (sets) {
+      appSettings = sets;
+      document.getElementById('set-upi').value = sets.upi_id || 'devbiz@upi';
+      document.getElementById('set-reg').value = sets.reg_no || '';
+      document.getElementById('set-pan').value = sets.pan_no || '';
+    }
+    updateQR();
+
+    // Donations
+    const { data: dons } = await sb.from('donations').select('*').order('id', { ascending: false });
+    const dList = dons || [];
+    const totalDon = dList.reduce((s, x) => s + Number(x.amount || 0), 0);
+
+    // Expenses
+    const { data: exps } = await sb.from('expenses').select('*').order('id', { ascending: false });
+    const eList = exps || [];
+    const totalExp = eList.reduce((s, x) => s + Number(x.amount || 0), 0);
+
+    document.getElementById('tot-fund').textContent = '₹' + totalDon.toLocaleString('en-IN');
+    document.getElementById('tot-exp').textContent = '₹' + totalExp.toLocaleString('en-IN');
+    document.getElementById('net-bal').textContent = '₹' + (totalDon - totalExp).toLocaleString('en-IN');
+
+    document.getElementById('home-donations').innerHTML = dList.slice(0, 4).map(d =>
+      `<div class="card row"><div><strong>${d.donor_name || 'Donor'}</strong><p class="muted">${d.payment_mode || 'UPI'}</p></div><strong style="color:#1B6B3A;">+₹${d.amount}</strong></div>`
+    ).join('') || '<p class="muted">Abhi koi entry nahi hai.</p>';
+
+    document.getElementById('all-donations').innerHTML = dList.map(d => {
+      const waText = encodeURIComponent(`*Devbiz Welfare Foundation - 80G Daan Rasid*
+Daata: ${d.donor_name || 'Donor'}
+Rashi: ₹${d.amount}
+Ref ID: ${d.payment_mode || 'UPI'}
+PAN: ${appSettings.pan_no}
+Dhanyavaad!`);
+      return `<div class="card row">
+        <div><h4>₹${d.amount}</h4><p class="muted">${d.donor_name || 'Donor'} • ${d.payment_mode || 'UPI'}</p></div>
+        <div style="display:flex;gap:6px;">
+          <button onclick="showReceipt('${d.donor_name || 'Donor'}', '${d.amount}', '${d.payment_mode || 'UPI'}', '${d.pan || ''}')" class="btn sm teal">80G PDF</button>
+          <a href="https://wa.me/?text=${waText}" target="_blank" class="btn sm wa">WA</a>
+        </div>
+      </div>`;
+    }).join('') || '<p class="muted">Abhi tak koi daan nahi hai.</p>';
+
+    document.getElementById('expenses-list').innerHTML = eList.map(ex =>
+      `<div class="row" style="padding:8px 0;border-bottom:1px solid #eee;"><div><strong>${ex.title}</strong><p class="muted">${ex.notes || ''}</p></div><strong style="color:#B3261E;">-₹${ex.amount}</strong></div>`
+    ).join('') || '<p class="muted">Koi kharch darj nahi hai.</p>';
+
+    // Campaigns
+    const { data: camps } = await sb.from('campaigns').select('*').order('id', { ascending: false });
+    const cList = camps || [];
+    document.getElementById('d-camp').innerHTML = '<option value="">General Welfare Fund</option>' + cList.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+    document.getElementById('campaigns-list').innerHTML = cList.map(c => {
+      const goal = Number(c.goal || 10000), raised = Number(c.raised || 0);
+      const pct = Math.min(100, Math.round((raised / goal) * 100));
+      return `<div class="card">
+        <div class="row"><h4>${c.title}</h4><strong>${pct}%</strong></div>
+        <div class="bar"><span style="width:${pct}%"></span></div>
+        <div class="row muted"><span>Jama: ₹${raised}</span><span>Target: ₹${goal}</span></div>
+      </div>`;
+    }).join('') || '<p class="muted">Koi campaign nahi hai.</p>';
+
+    // Members
+    const { data: mems } = await sb.from('members').select('*').order('id', { ascending: false });
+    allMembers = mems || [];
+    renderMembers();
+
+    // Beneficiaries
+    const { data: bens } = await sb.from('beneficiaries').select('*').order('id', { ascending: false });
+    document.getElementById('beneficiaries-list').innerHTML = (bens || []).map(b => `<div class="card">
+      <div class="row"><h4>${b.name}</h4><span class="badge" style="margin:0;">${b.status || 'Pending'}</span></div>
+      <p class="muted">${b.aid_details} (${b.phone || ''})</p>
+      ${isAdmin ? `<div style="margin-top:8px;display:flex;gap:8px;">
+        <button onclick="updateBen(${b.id}, 'Approved')" class="btn sm teal">Approve</button>
+        <button onclick="updateBen(${b.id}, 'Rejected')" class="btn sm danger">Reject</button>
+      </div>` : ''}
+    </div>`).join('') || '<p class="muted">Koi aavedan nahi hai.</p>';
+
+    // Notifications
+    const { data: notifs } = await sb.from('notifications').select('*').order('id', { ascending: false });
+    document.getElementById('notifs-list').innerHTML = (notifs || []).map(n => `<div class="card">
+      <h4>🔔 ${n.title}</h4><p class="muted">${n.message}</p>
+    </div>`).join('') || '<p class="muted">Koi nayi suchna nahi hai.</p>';
+  }
+
+  function renderMembers() {
+    const flt = document.getElementById('filter-level').value;
+    const filtered = flt === 'ALL' ? allMembers : allMembers.filter(m => (m.level || 'Club') === flt);
+    document.getElementById('members-list').innerHTML = filtered.map((m, idx) => {
+      const area = [m.club_name, m.panchayat_name, m.block_name, m.district_name, m.state_name].filter(Boolean).join(', ');
+      return `<div class="card row">
+        <div style="flex:1;">
+          <h4>${m.name}</h4>
+          <p style="font-weight:700;color:#0F4C45;font-size:13px;">${m.position || 'Member'} • ${m.level || 'Club'} Level</p>
+          <p class="muted">${area || 'Jharkhand'}</p>
+        </div>
+        <button onclick="openIdCard(${idx})" class="btn sm">🪪 ID Card</button>
+      </div>`;
+    }).join('') || '<p class="muted">Is star par koi padadhikari nahi hai.</p>';
+  }
+
+  function openIdCard(idx) {
+    const flt = document.getElementById('filter-level').value;
+    const list = flt === 'ALL' ? allMembers : allMembers.filter(m => (m.level || 'Club') === flt);
+    const m = list[idx];
+    if (!m) return;
+    const area = [m.club_name, m.panchayat_name, m.block_name, m.district_name, m.state_name].filter(Boolean).join(', ');
+    const qrData = encodeURIComponent(`Devbiz Welfare Foundation | Name: ${m.name} | Post: ${m.position} (${m.level}) | Area: ${area}`);
+    const box = document.getElementById('id-card-modal');
+    box.hidden = false;
+    box.innerHTML = `<div class="id-card print-target">
+      <div class="row">
+        <div><strong style="font-size:18px;color:#F2A900;">DEVBIZ WELFARE FOUNDATION</strong><p style="font-size:12px;">${appSettings.reg_no}</p></div>
+        <span class="badge">OFFICIAL ID</span>
+      </div>
+      <div class="id-body">
+        <div class="row">
+          <div>
+            <h3 style="color:#0F4C45;">${m.name}</h3>
+            <p><strong>Pad (Position):</strong> ${m.position || 'Member'}</p>
+            <p><strong>Star (Level):</strong> ${m.level || 'Club'}</p>
+            <p><strong>Kshetra (Area):</strong> ${area || 'Jharkhand'}</p>
+            <p><strong>Mobile:</strong> ${m.phone || ''}</p>
+          </div>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${qrData}" style="width:90px;height:90px;border:1px solid #ddd;border-radius:8px;">
+        </div>
+        <hr style="margin:10px 0;border:0;border-top:1px dashed #ccc;">
+        <p style="font-size:12px;"><strong>Niyukti Patra (Appointment):</strong> Pramanit kiya jata hai ki ${m.name} ko Devbiz Welfare Foundation me ${m.level} star par "${m.position}" niyukt kiya gaya hai.</p>
+      </div>
+      <div class="row no-print" style="margin-top:12px;">
+        <button onclick="window.print()" class="btn sm">🖨️ Print / Save PDF</button>
+        <button onclick="document.getElementById('id-card-modal').hidden=true" class="btn sm danger">Band Karein</button>
+      </div>
+    </div>`;
+    box.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function showReceipt(name, amt, payId, pan) {
+    openTab('donate');
+    const waText = encodeURIComponent(`*Devbiz Welfare Foundation - 80G Daan Rasid*
+Daata: ${name}
+Rashi: ₹${amt}
+Ref ID: ${payId}
+Sanstha PAN: ${appSettings.pan_no}
+Dhanyavaad!`);
+    const rBox = document.getElementById('receipt-area');
+    rBox.hidden = false;
+    rBox.innerHTML = `<div class="receipt-head">
+        <h3 style="color:#0F4C45;">DEVBIZ WELFARE FOUNDATION</h3>
+        <p class="muted">${appSettings.reg_no} • PAN: ${appSettings.pan_no}</p>
+        <span class="badge" style="margin-top:4px;">80G TAX EXEMPTION RECEIPT</span>
+      </div>
+      <p><strong>Date:</strong> ${new Date().toLocaleDateString('en-IN')}</p>
+      <p><strong>Daata ka Naam:</strong> ${name}</p>
+      ${pan ? `<p><strong>Donor PAN:</strong> ${pan}</p>` : ''}
+      <p><strong>Daan Rashi:</strong> ₹${amt}/-</p>
+      <p><strong>UPI Ref / UTR ID:</strong> ${payId}</p>
+      <p style="margin-top:14px;text-align:right;font-weight:700;color:#0F4C45;">Authorized Signatory • Devbiz Welfare Foundation</p>
+      <div class="row no-print" style="margin-top:12px;">
+        <button onclick="window.print()" class="btn sm teal">🖨️ Clean 80G PDF</button>
+        <a href="https://wa.me/?text=${waText}" target="_blank" class="btn sm wa">Share on WhatsApp</a>
+      </div>`;
+    rBox.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Form Submissions
+  document.getElementById('donateForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const amt = Number(document.getElementById('d-amount').value);
+    const name = document.getElementById('d-name').value;
+    const pan = document.getElementById('d-pan').value.toUpperCase();
+    const payId = document.getElementById('d-payid').value;
+    const campId = document.getElementById('d-camp').value;
+
+    await sb.from('donations').insert([{
+      donor_name: name, phone: document.getElementById('d-phone').value,
+      amount: amt, payment_mode: payId, pan: pan, campaign_id: campId ? Number(campId) : null
+    }]);
+
+    if (campId) {
+      const { data: c } = await sb.from('campaigns').select('raised').eq('id', Number(campId)).single();
+      if (c) await sb.from('campaigns').update({ raised: Number(c.raised || 0) + amt }).eq('id', Number(campId));
+    }
+    showReceipt(name, amt, payId, pan);
+    loadData();
+  };
+
+  document.getElementById('assignForm').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('members').insert([{
+      name: document.getElementById('m-name').value,
+      phone: document.getElementById('m-phone').value,
+      level: document.getElementById('m-level').value,
+      position: document.getElementById('m-pos').value,
+      state_name: document.getElementById('m-state').value,
+      district_name: document.getElementById('m-dist').value,
+      block_name: document.getElementById('m-block').value,
+      panchayat_name: document.getElementById('m-panch').value,
+      club_name: document.getElementById('m-club').value,
+      role: document.getElementById('m-pos').value
+    }]);
+    alert('Padadhikari niyukt ho gaye aur Digital ID Card ban gaya!');
+    e.target.reset(); loadData();
+  };
+
+  document.getElementById('expForm').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('expenses').insert([{
+      title: document.getElementById('e-title').value,
+      amount: Number(document.getElementById('e-amount').value),
+      notes: document.getElementById('e-notes').value
+    }]);
+    e.target.reset(); loadData();
+  };
+
+  document.getElementById('add-camp-box').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('campaigns').insert([{ title: document.getElementById('c-title').value, goal: Number(document.getElementById('c-goal').value), raised: 0 }]);
+    e.target.reset(); loadData();
+  };
+
+  document.getElementById('helpReqForm').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('beneficiaries').insert([{
+      name: document.getElementById('b-name').value,
+      phone: document.getElementById('b-phone').value,
+      aid_details: document.getElementById('b-aid').value,
+      status: 'Pending'
+    }]);
+    alert('Aapka sahayata aavedan Admin ko bhej diya gaya hai!');
+    e.target.reset(); loadData();
+  };
+
+  async function updateBen(id, status) {
+    await sb.from('beneficiaries').update({ status }).eq('id', id);
+    loadData();
+  }
+
+  document.getElementById('attForm').onsubmit = (e) => {
+    e.preventDefault();
+    const topic = document.getElementById('att-title').value;
+    const names = document.getElementById('att-names').value;
+    const txt = encodeURIComponent(`*Devbiz Welfare Foundation - Meeting Attendance*
+Date: ${new Date().toLocaleDateString('en-IN')}
+Baithak: ${topic}
+Upasthit Sadasya: ${names}`);
+    window.open(`https://wa.me/?text=${txt}`, '_blank');
+  };
+
+  document.getElementById('add-notif-box').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('notifications').insert([{ title: document.getElementById('n-title').value, message: document.getElementById('n-msg').value }]);
+    e.target.reset(); loadData();
+  };
+
+  document.getElementById('settingsForm').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('settings').upsert([{
+      id: 1,
+      upi_id: document.getElementById('set-upi').value,
+      reg_no: document.getElementById('set-reg').value,
+      pan_no: document.getElementById('set-pan').value
+    }]);
+    alert('Sanstha Settings Save ho gayi!');
+    loadData();
+  };
+
+  async function resetTestData() {
+    if (!confirm('Kya aap sach me saara test data (Donations, Expenses, Campaigns, Members, Beneficiaries) delete karna chahte hain?')) return;
+    await sb.from('donations').delete().neq('id', 0);
+    await sb.from('expenses').delete().neq('id', 0);
+    await sb.from('campaigns').delete().neq('id', 0);
+    await sb.from('members').delete().neq('id', 0);
+    await sb.from('beneficiaries').delete().neq('id', 0);
+    await sb.from('notifications').delete().neq('id', 0);
+    alert('Saara test data saaf ho gaya hai! App ab bilkul fresh hai.');
+    loadData();
+  }
+
+  initApp();
+</script>
+</body>
+</html>
