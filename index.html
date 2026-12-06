@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F4C45">
+<meta name="color-scheme" content="light only">
 <title>Devbiz Welfare Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root {
+    color-scheme: light only;
     --teal: #0F4C45; --ink: #14231F; --marigold: #F2A900;
     --paper: #F3F6F4; --muted: #5B6B66; --line: #D5DEDA;
     --track: #DCE6E2; --err: #B3261E; --ok: #1B6B3A;
@@ -15,84 +18,88 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
   body {
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    background: var(--paper); color: var(--ink);
+    font-family: 'Mukta', system-ui, sans-serif;
+    background: #F3F6F4 !important; color: #14231F !important;
     font-size: 16px; line-height: 1.45;
   }
   .screen { max-width: 480px; margin: 0 auto; min-height: 100vh; display: none; flex-direction: column; }
   .screen.on { display: flex; }
 
   .hero, .home-top {
-    background: var(--teal); color: #fff;
-    padding: 28px 20px 32px; border-radius: 0 0 28px 28px;
+    background: #0F4C45 !important; color: #ffffff !important;
+    padding: 24px 20px 28px; border-radius: 0 0 28px 28px;
   }
   .mark {
     width: 48px; height: 48px; border-radius: 14px;
-    background: var(--marigold); color: var(--ink);
-    display: grid; place-items: center; font-weight: 800; font-size: 26px; margin-bottom: 16px;
+    background: #F2A900; color: #14231F;
+    display: grid; place-items: center; font-weight: 800; font-size: 26px; margin-bottom: 14px;
   }
-  .hero h1 { font-size: 28px; font-weight: 800; line-height: 1.15; }
-  .hero p, .hello { color: #CFE3DE; font-size: 15px; margin-top: 4px; }
-  .home-top h2 { font-size: 26px; font-weight: 800; }
+  .hero h1 { font-size: 26px; font-weight: 800; line-height: 1.15; }
+  .hero p, .hello { color: #CFE3DE; font-size: 14px; margin-top: 3px; }
+  .home-top h2 { font-size: 24px; font-weight: 800; }
   .badge {
-    display: inline-block; margin-top: 8px; padding: 3px 12px;
-    background: var(--marigold); color: var(--ink);
-    border-radius: 999px; font-weight: 700; font-size: 13px;
+    display: inline-block; margin-top: 6px; padding: 3px 12px;
+    background: #F2A900; color: #14231F;
+    border-radius: 999px; font-weight: 700; font-size: 12px;
   }
+  .badge.admin { background: #FF5722; color: #fff; }
 
-  .panel { padding: 20px 20px 96px; flex: 1; }
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: #E4EBE8; border-radius: 12px; padding: 4px; margin-bottom: 18px; }
-  .tabs button { font: inherit; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 10px; border-radius: 9px; cursor: pointer; }
-  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
-  form { display: grid; gap: 14px; }
+  .panel { padding: 18px 18px 96px; flex: 1; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; background: #E4EBE8; border-radius: 12px; padding: 4px; margin-bottom: 16px; }
+  .tabs button { font: inherit; font-weight: 600; border: 0; background: transparent; color: #5B6B66; padding: 10px; border-radius: 9px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: #ffffff; color: #14231F; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  form { display: grid; gap: 12px; }
   .field { display: grid; gap: 4px; }
   .field label { font-weight: 600; font-size: 14px; }
   input, select, textarea {
-    font: inherit; width: 100%; min-height: 46px; padding: 10px 12px;
-    background: #fff; border: 1.5px solid var(--line); border-radius: 12px;
+    font: inherit; width: 100%; min-height: 44px; padding: 9px 12px;
+    background: #ffffff !important; color: #14231F !important; border: 1.5px solid #D5DEDA; border-radius: 12px;
   }
   .btn {
-    font: inherit; font-weight: 800; font-size: 17px; min-height: 50px;
+    font: inherit; font-weight: 800; font-size: 16px; min-height: 48px;
     border: 0; border-radius: 14px; cursor: pointer;
-    background: var(--marigold); color: var(--ink); width: 100%;
+    background: #F2A900; color: #14231F; width: 100%;
   }
-  .btn.teal { background: var(--teal); color: #fff; }
-  .btn.wa { background: #25D366; color: #fff; }
-  .btn.sm { min-height: 38px; font-size: 14px; padding: 0 14px; width: auto; }
-  .btn.quiet { background: transparent; border: 1.5px solid var(--ink); }
+  .btn.teal { background: #0F4C45; color: #ffffff; }
+  .btn.wa { background: #25D366; color: #ffffff; }
+  .btn.danger { background: #B3261E; color: #ffffff; }
+  .btn.sm { min-height: 36px; font-size: 13px; padding: 0 12px; width: auto; }
+  .btn.quiet { background: transparent; border: 1.5px solid #14231F; color: #14231F; }
   .msg { font-size: 14px; font-weight: 600; min-height: 20px; }
-  .msg.err { color: var(--err); } .msg.ok { color: var(--ok); }
+  .msg.err { color: #B3261E; } .msg.ok { color: #1B6B3A; }
 
   .card {
-    background: #fff; border: 1.5px solid var(--line);
-    border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    background: #ffffff !important; color: #14231F !important; border: 1.5px solid #D5DEDA;
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
   }
-  .card h4 { font-size: 18px; font-weight: 800; }
-  .muted { color: var(--muted); font-size: 14px; }
-  .bar { margin: 10px 0 6px; height: 9px; border-radius: 99px; background: var(--track); overflow: hidden; }
-  .bar > span { display: block; height: 100%; background: var(--marigold); }
+  .card h4 { font-size: 17px; font-weight: 800; }
+  .muted { color: #5B6B66; font-size: 13px; }
+  .bar { margin: 8px 0 5px; height: 8px; border-radius: 99px; background: #DCE6E2; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: #F2A900; }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  .stat-box { background: rgba(255,255,255,0.12); padding: 12px; border-radius: 14px; margin-top: 14px; }
-  .stat-box strong { font-size: 26px; display: block; color: var(--marigold); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .stat-mini { background: rgba(255,255,255,0.12); padding: 10px 8px; border-radius: 12px; text-align: center; }
+  .stat-mini span { font-size: 11px; color: #CFE3DE; display: block; }
+  .stat-mini strong { font-size: 16px; color: #F2A900; font-weight: 800; }
 
   .receipt {
-    background: #FFFDF5; border: 2px dashed var(--marigold);
+    background: #FFFDF5; border: 2px dashed #F2A900;
     padding: 16px; border-radius: 16px; margin-top: 14px;
   }
 
   .nav {
     position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: 480px; background: #fff;
-    border-top: 1.5px solid var(--line); display: flex; justify-content: space-around;
+    width: 100%; max-width: 480px; background: #ffffff !important;
+    border-top: 1.5px solid #D5DEDA; display: flex; justify-content: space-around;
     padding: 8px 4px calc(env(safe-area-inset-bottom) + 8px); z-index: 20;
   }
   .nav button {
-    border: 0; background: none; font: inherit; font-size: 12px; font-weight: 600;
-    color: var(--muted); display: flex; flex-direction: column; align-items: center; cursor: pointer;
+    border: 0; background: none; font: inherit; font-size: 11px; font-weight: 600;
+    color: #5B6B66; display: flex; flex-direction: column; align-items: center; cursor: pointer;
   }
-  .nav button.active { color: var(--teal); font-weight: 800; }
-  .nav button span:first-child { font-size: 19px; }
+  .nav button.active { color: #0F4C45; font-weight: 800; }
+  .nav button span:first-child { font-size: 18px; }
 </style>
 </head>
 <body>
@@ -115,6 +122,10 @@
     <form id="form-login">
       <div class="field"><label>Email</label><input id="l-email" type="email" required></div>
       <div class="field"><label>Password</label><input id="l-pass" type="password" required></div>
+      <div class="field">
+        <label>Admin Passcode (Sirf Admin ke liye, warna khali chhodein)</label>
+        <input id="l-admin-code" type="password" placeholder="e.g. DEVBIZ2026">
+      </div>
       <div id="l-msg" class="msg"></div>
       <button class="btn" type="submit">Login karo</button>
     </form>
@@ -126,11 +137,15 @@
       <div class="field"><label>Password (min 6 akshar)</label><input id="s-pass" type="password" minlength="6" required></div>
       <div class="field">
         <label>Aap kaise judna chahte hain?</label>
-        <select id="s-role">
+        <select id="s-role" onchange="toggleAdminPass(this.value)">
           <option value="donor">Donor: daan dena chahta/chahti hoon</option>
           <option value="member">Member: sadasya banna chahta/chahti hoon</option>
-          <option value="volunteer">Volunteer / Staff</option>
+          <option value="admin">Admin / Staff Control</option>
         </select>
+      </div>
+      <div id="s-admin-box" class="field" hidden>
+        <label>Admin Passcode (Code: DEVBIZ2026)</label>
+        <input id="s-admin-code" type="password" placeholder="Admin code dalein">
       </div>
       <div id="s-msg" class="msg"></div>
       <button class="btn" type="submit">Account banao</button>
@@ -149,9 +164,11 @@
       <button onclick="openTab('notifs')" class="btn sm" style="background:rgba(255,255,255,0.18);color:#fff;">🔔 Alerts</button>
     </div>
     <span id="u-role" class="badge">Member</span>
-    <div class="stat-box row">
-      <div><span class="hello">Kul Daan (Total Fund)</span><strong id="tot-fund">₹0</strong></div>
-      <button onclick="openTab('donate')" class="btn sm">+ Daan Karein</button>
+
+    <div class="grid3">
+      <div class="stat-mini"><span>Kul Daan</span><strong id="tot-fund">₹0</strong></div>
+      <div class="stat-mini"><span>Kul Kharch</span><strong id="tot-exp" style="color:#FFB4AB;">₹0</strong></div>
+      <div class="stat-mini"><span>Net Balance</span><strong id="net-bal" style="color:#A7F3D0;">₹0</strong></div>
     </div>
   </header>
 
@@ -159,10 +176,10 @@
     <!-- 2. HOME DASHBOARD -->
     <div id="view-home" class="view">
       <div class="grid2">
+        <button class="card" onclick="openTab('donate')" style="text-align:left;cursor:pointer;border-color:#F2A900;"><h4>💝 Naya Daan</h4><p class="muted">Donate & 80G Receipt</p></button>
         <button class="card" onclick="openTab('mydonations')" style="text-align:left;cursor:pointer;"><h4>🧾 80G Receipt</h4><p class="muted">Mere daan aur rasid</p></button>
-        <button class="card" onclick="openTab('members')" style="text-align:left;cursor:pointer;"><h4>👥 Members</h4><p class="muted">Naya sadasya jodein</p></button>
-        <button class="card" onclick="openTab('beneficiaries')" style="text-align:left;cursor:pointer;"><h4>🤝 Labharthi</h4><p class="muted">Staff aid list</p></button>
         <button class="card" onclick="openTab('campaigns')" style="text-align:left;cursor:pointer;"><h4>🎯 Abhiyan</h4><p class="muted">Active campaigns</p></button>
+        <button class="card" onclick="openTab('members')" style="text-align:left;cursor:pointer;"><h4>👥 Members</h4><p class="muted">Sadasya suchi</p></button>
       </div>
       <h3 style="margin-bottom:10px;">Haal ke Daan (Recent)</h3>
       <div id="home-donations"></div>
@@ -192,9 +209,9 @@
     <div id="view-campaigns" class="view" hidden>
       <div class="row" style="margin-bottom:12px;">
         <h3>Active Campaigns</h3>
-        <button onclick="toggleEl('add-camp-box')" class="btn sm teal">+ Naya</button>
+        <button onclick="toggleEl('add-camp-box')" class="btn sm teal admin-only" hidden>+ Naya</button>
       </div>
-      <form id="add-camp-box" class="card" hidden>
+      <form id="add-camp-box" class="card admin-only" hidden>
         <input id="c-title" placeholder="Abhiyan ka naam (e.g. Shiksha)" required>
         <input id="c-goal" type="number" placeholder="Target Rashi (₹)" required>
         <button type="submit" class="btn teal">Campaign Save Karein</button>
@@ -204,30 +221,46 @@
 
     <!-- 6. MEMBERS -->
     <div id="view-members" class="view" hidden>
-      <h3 style="margin-bottom:12px;">Member Registration & Profile</h3>
-      <form id="memberForm" class="card">
+      <h3 style="margin-bottom:12px;">Member Profile & Registration</h3>
+      <form id="memberForm" class="card admin-only" hidden>
         <input id="m-name" placeholder="Sadasya ka Poora Naam" required>
         <input id="m-phone" type="tel" placeholder="Mobile Number" required>
-        <select id="m-role"><option value="Member">Member</option><option value="Volunteer">Volunteer</option><option value="Staff">Staff</option></select>
-        <button type="submit" class="btn teal">Sadasya Register Karein</button>
+        <select id="m-role"><option value="Member">Member</option><option value="Volunteer">Volunteer</option><option value="Admin">Admin / Staff</option></select>
+        <button type="submit" class="btn teal">Sadasya Jodein</button>
       </form>
-      <h4 style="margin:14px 0 8px;">Registered Members</h4>
       <div id="members-list"></div>
       <button onclick="logout()" class="btn quiet" style="margin-top:20px;">Logout Karein</button>
     </div>
 
-    <!-- 7. BENEFICIARIES -->
-    <div id="view-beneficiaries" class="view" hidden>
-      <div class="row" style="margin-bottom:12px;">
-        <h3>Labharthi (Beneficiaries)</h3>
-        <button onclick="toggleEl('add-ben-box')" class="btn sm">+ Add</button>
+    <!-- 7. ADMIN CONTROL PANEL (EXPENSES + BENEFICIARIES + NOTIFS) -->
+    <div id="view-admin" class="view" hidden>
+      <h3 style="margin-bottom:12px;color:#0F4C45;">🛡️ Admin Control Panel</h3>
+
+      <!-- Add Expense -->
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;"><h4>💸 Naya Kharch (Expense)</h4></div>
+        <form id="expenseForm">
+          <input id="e-title" placeholder="Kharch ka vivaran (e.g. Ration Distribution)" required>
+          <input id="e-amount" type="number" min="1" placeholder="Kharch Rashi (₹)" required>
+          <input id="e-notes" placeholder="Note / Bill No. (Optional)">
+          <button type="submit" class="btn danger">Kharch Darj Karein</button>
+        </form>
       </div>
-      <form id="add-ben-box" class="card" hidden>
-        <input id="b-name" placeholder="Labharthi ka Naam" required>
-        <input id="b-phone" type="tel" placeholder="Phone Number">
-        <input id="b-aid" placeholder="Madad ka vivaran (e.g. Medical ₹5000)" required>
-        <button type="submit" class="btn">Record Save Karein</button>
-      </form>
+
+      <!-- Recent Expenses -->
+      <h4 style="margin:12px 0 8px;">Kharch ka Hisaab (Expenses)</h4>
+      <div id="expenses-list"></div>
+
+      <!-- Add Beneficiary -->
+      <div class="card" style="margin-top:16px;">
+        <h4 style="margin-bottom:8px;">🤝 Labharthi (Beneficiary) Jodein</h4>
+        <form id="add-ben-box">
+          <input id="b-name" placeholder="Labharthi ka Naam" required>
+          <input id="b-phone" type="tel" placeholder="Phone Number">
+          <input id="b-aid" placeholder="Madad ka vivaran (e.g. Medical ₹5000)" required>
+          <button type="submit" class="btn teal">Labharthi Save Karein</button>
+        </form>
+      </div>
       <div id="beneficiaries-list"></div>
     </div>
 
@@ -235,9 +268,9 @@
     <div id="view-notifs" class="view" hidden>
       <div class="row" style="margin-bottom:12px;">
         <h3>Notifications</h3>
-        <button onclick="toggleEl('add-notif-box')" class="btn sm teal">+ Post</button>
+        <button onclick="toggleEl('add-notif-box')" class="btn sm teal admin-only" hidden>+ Post</button>
       </div>
-      <form id="add-notif-box" class="card" hidden>
+      <form id="add-notif-box" class="card admin-only" hidden>
         <input id="n-title" placeholder="Suchna ka Title" required>
         <textarea id="n-msg" placeholder="Sandesh likhein..." required></textarea>
         <button type="submit" class="btn teal">Notification Bhejein</button>
@@ -246,20 +279,22 @@
     </div>
   </section>
 
-  <!-- BOTTOM NAVIGATION -->
   <nav class="nav">
     <button id="nav-home" class="active" onclick="openTab('home')"><span>🏠</span><span>Home</span></button>
     <button id="nav-donate" onclick="openTab('donate')"><span>💝</span><span>Donate</span></button>
     <button id="nav-campaigns" onclick="openTab('campaigns')"><span>🎯</span><span>Campaigns</span></button>
     <button id="nav-members" onclick="openTab('members')"><span>👥</span><span>Members</span></button>
-    <button id="nav-beneficiaries" onclick="openTab('beneficiaries')"><span>🤝</span><span>Staff</span></button>
+    <button id="nav-admin" class="admin-only" hidden onclick="openTab('admin')"><span>🛡️</span><span>Admin</span></button>
   </nav>
 </main>
 
 <script>
   const SUPABASE_URL = 'https://xjyppghtqekcorfgdzkj.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_poXL93K12GJxmpTzDbHB_g_Pmabw2zX';
+  const ADMIN_PASSCODE = 'DEVBIZ2026';
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let isAdmin = false;
 
   function showScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
@@ -270,6 +305,9 @@
     document.getElementById('tab-signup').setAttribute('aria-selected', mode === 'signup');
     document.getElementById('form-login').hidden = mode !== 'login';
     document.getElementById('form-signup').hidden = mode !== 'signup';
+  }
+  function toggleAdminPass(val) {
+    document.getElementById('s-admin-box').hidden = val !== 'admin';
   }
   function openTab(tab) {
     document.querySelectorAll('.view').forEach(v => v.hidden = true);
@@ -283,38 +321,65 @@
   document.getElementById('form-login').onsubmit = async (e) => {
     e.preventDefault();
     const msg = document.getElementById('l-msg'); msg.textContent = 'Login ho raha hai...';
+    const code = document.getElementById('l-admin-code').value.trim();
+    if (code && code !== ADMIN_PASSCODE) {
+      msg.className = 'msg err'; msg.textContent = 'Galat Admin Passcode!'; return;
+    }
     const { error } = await sb.auth.signInWithPassword({
       email: document.getElementById('l-email').value,
       password: document.getElementById('l-pass').value
     });
     if (error) { msg.className = 'msg err'; msg.textContent = error.message; }
-    else { initApp(); }
+    else {
+      if (code === ADMIN_PASSCODE) localStorage.setItem('devbiz_admin', '1');
+      initApp();
+    }
   };
 
   document.getElementById('form-signup').onsubmit = async (e) => {
     e.preventDefault();
     const msg = document.getElementById('s-msg'); msg.textContent = 'Account ban raha hai...';
+    const roleVal = document.getElementById('s-role').value;
+    const code = document.getElementById('s-admin-code').value.trim();
+    if (roleVal === 'admin' && code !== ADMIN_PASSCODE) {
+      msg.className = 'msg err'; msg.textContent = 'Admin banne ke liye sahi Passcode (DEVBIZ2026) dalein.'; return;
+    }
     const { error } = await sb.auth.signUp({
       email: document.getElementById('s-email').value,
       password: document.getElementById('s-pass').value,
       options: { data: {
         name: document.getElementById('s-name').value,
         phone: document.getElementById('s-phone').value,
-        role: document.getElementById('s-role').value
+        role: roleVal
       }}
     });
     if (error) { msg.className = 'msg err'; msg.textContent = error.message; }
-    else { msg.className = 'msg ok'; msg.textContent = 'Account ban gaya! Ab app khul raha hai...'; initApp(); }
+    else {
+      if (roleVal === 'admin') localStorage.setItem('devbiz_admin', '1');
+      msg.className = 'msg ok'; msg.textContent = 'Account ban gaya! App khul raha hai...';
+      initApp();
+    }
   };
 
-  async function logout() { await sb.auth.signOut(); showScreen('auth'); }
+  async function logout() {
+    localStorage.removeItem('devbiz_admin');
+    await sb.auth.signOut();
+    showScreen('auth');
+  }
 
   async function initApp() {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { showScreen('auth'); return; }
     const meta = session.user.user_metadata || {};
+    isAdmin = (meta.role === 'admin' || localStorage.getItem('devbiz_admin') === '1');
+
     document.getElementById('u-name').textContent = meta.name || session.user.email;
-    document.getElementById('u-role').textContent = (meta.role || 'Member').toUpperCase();
+    const roleBadge = document.getElementById('u-role');
+    roleBadge.textContent = isAdmin ? 'ADMIN / STAFF' : (meta.role || 'DONOR').toUpperCase();
+    roleBadge.className = isAdmin ? 'badge admin' : 'badge';
+
+    document.querySelectorAll('.admin-only').forEach(el => el.hidden = !isAdmin);
+
     document.getElementById('d-name').value = meta.name || '';
     document.getElementById('d-phone').value = meta.phone || '';
     showScreen('app');
@@ -324,20 +389,35 @@
   async function loadData() {
     const { data: dons } = await sb.from('donations').select('*').order('id', { ascending: false });
     const dList = dons || [];
-    const total = dList.reduce((s, x) => s + Number(x.amount || 0), 0);
-    document.getElementById('tot-fund').textContent = '₹' + total.toLocaleString('en-IN');
+    const totalDon = dList.reduce((s, x) => s + Number(x.amount || 0), 0);
 
-    document.getElementById('home-donations').innerHTML = dList.slice(0, 3).map(d =>
-      `<div class="card row"><div><strong>${d.donor_name || 'Donor'}</strong><p class="muted">${d.payment_mode || 'UPI'}</p></div><strong>₹${d.amount}</strong></div>`
+    const { data: exps } = await sb.from('expenses').select('*').order('id', { ascending: false });
+    const eList = exps || [];
+    const totalExp = eList.reduce((s, x) => s + Number(x.amount || 0), 0);
+
+    document.getElementById('tot-fund').textContent = '₹' + totalDon.toLocaleString('en-IN');
+    document.getElementById('tot-exp').textContent = '₹' + totalExp.toLocaleString('en-IN');
+    document.getElementById('net-bal').textContent = '₹' + (totalDon - totalExp).toLocaleString('en-IN');
+
+    document.getElementById('home-donations').innerHTML = dList.slice(0, 4).map(d =>
+      `<div class="card row"><div><strong>${d.donor_name || 'Donor'}</strong><p class="muted">${d.payment_mode || 'UPI'}</p></div><strong style="color:#1B6B3A;">+₹${d.amount}</strong></div>`
     ).join('') || '<p class="muted">Abhi koi entry nahi hai.</p>';
 
     document.getElementById('all-donations').innerHTML = dList.map(d => {
-      const waText = encodeURIComponent(`*Devbiz Welfare Foundation - Daan Rasid*\nDaata: ${d.donor_name || 'Donor'}\nRashi: ₹${d.amount}\nRef ID: ${d.payment_mode || 'UPI'}\nDhanyavaad!`);
+      const waText = encodeURIComponent(`*Devbiz Welfare Foundation - Daan Rasid*
+Daata: ${d.donor_name || 'Donor'}
+Rashi: ₹${d.amount}
+Ref ID: ${d.payment_mode || 'UPI'}
+Dhanyavaad!`);
       return `<div class="card row">
         <div><h4>₹${d.amount}</h4><p class="muted">${d.donor_name || 'Donor'} • ${d.payment_mode || 'UPI'}</p></div>
         <a href="https://wa.me/?text=${waText}" target="_blank" class="btn sm wa" style="text-decoration:none;display:inline-flex;align-items:center;">WhatsApp</a>
       </div>`;
     }).join('') || '<p class="muted">Abhi tak koi daan nahi hai.</p>';
+
+    document.getElementById('expenses-list').innerHTML = eList.map(ex =>
+      `<div class="card row"><div><strong>${ex.title}</strong><p class="muted">${ex.notes || ''}</p></div><strong style="color:#B3261E;">-₹${ex.amount}</strong></div>`
+    ).join('') || '<p class="muted">Koi kharch darj nahi hai.</p>';
 
     const { data: camps } = await sb.from('campaigns').select('*').order('id', { ascending: false });
     const cList = camps || [];
@@ -356,7 +436,7 @@
     document.getElementById('members-list').innerHTML = (mems || []).map(m => `<div class="card row">
       <div><strong>${m.name}</strong><p class="muted">${m.phone || ''}</p></div>
       <span class="badge" style="margin:0;">${m.role || 'Member'}</span>
-    </div>`).join('');
+    </div>`).join('') || '<p class="muted">Koi sadasya nahi hai.</p>';
 
     const { data: bens } = await sb.from('beneficiaries').select('*').order('id', { ascending: false });
     document.getElementById('beneficiaries-list').innerHTML = (bens || []).map(b => `<div class="card">
@@ -367,7 +447,7 @@
     const { data: notifs } = await sb.from('notifications').select('*').order('id', { ascending: false });
     document.getElementById('notifs-list').innerHTML = (notifs || []).map(n => `<div class="card">
       <h4>🔔 ${n.title}</h4><p class="muted">${n.message}</p>
-    </div>`).join('');
+    </div>`).join('') || '<p class="muted">Koi nayi suchna nahi hai.</p>';
   }
 
   document.getElementById('donateForm').onsubmit = async (e) => {
@@ -379,7 +459,11 @@
       donor_name: name, phone: document.getElementById('d-phone').value,
       amount: amt, payment_mode: payId
     }]);
-    const waText = encodeURIComponent(`*Devbiz Welfare Foundation - 80G Daan Rasid*\nDaata: ${name}\nRashi: ₹${amt}\nRef ID: ${payId}\nAapke sahyog ke liye dhanyavaad!`);
+    const waText = encodeURIComponent(`*Devbiz Welfare Foundation - 80G Daan Rasid*
+Daata: ${name}
+Rashi: ₹${amt}
+Ref ID: ${payId}
+Aapke sahyog ke liye dhanyavaad!`);
     const rBox = document.getElementById('receipt-area');
     rBox.hidden = false;
     rBox.innerHTML = `<h4>✅ Digital 80G Daan Rasid</h4>
@@ -392,6 +476,16 @@
         <a href="https://wa.me/?text=${waText}" target="_blank" class="btn sm wa" style="text-decoration:none;display:inline-flex;align-items:center;">Share on WhatsApp</a>
       </div>`;
     loadData();
+  };
+
+  document.getElementById('expenseForm').onsubmit = async (e) => {
+    e.preventDefault();
+    await sb.from('expenses').insert([{
+      title: document.getElementById('e-title').value,
+      amount: Number(document.getElementById('e-amount').value),
+      notes: document.getElementById('e-notes').value
+    }]);
+    e.target.reset(); loadData();
   };
 
   document.getElementById('add-camp-box').onsubmit = async (e) => {
@@ -409,7 +503,7 @@
   document.getElementById('add-ben-box').onsubmit = async (e) => {
     e.preventDefault();
     await sb.from('beneficiaries').insert([{ name: document.getElementById('b-name').value, phone: document.getElementById('b-phone').value, aid_details: document.getElementById('b-aid').value }]);
-    toggleEl('add-ben-box'); e.target.reset(); loadData();
+    e.target.reset(); loadData();
   };
 
   document.getElementById('add-notif-box').onsubmit = async (e) => {
