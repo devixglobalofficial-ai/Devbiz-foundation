@@ -192,6 +192,191 @@
           <div class="field"><label>Daata ka Naam *</label><input id="d-name" placeholder="Pura naam likhein" required></div>
           <div class="field"><label>Mobile Number *</label><input id="d-phone" type="tel" placeholder="10 ank ka mobile" required></div>
           <div class="field"><label>PAN Number (80G Tax Chhoot ke liye)</label><input id="d-pan" placeholder="ABCDE1234F (Optional)" maxlength="10" style="text-transform:uppercase;"></div>
+    <!-- 3. SANGATHAN -->
+    <div id="view-sangathan" class="view" hidden>
+      <div class="card">
+        <div class="row" style="margin-bottom:10px;">
+          <h3>🏛️ Sangathan Network</h3>
+          <span id="hierarchy-tag" class="badge" style="margin:0;">Public</span>
+        </div>
+        <div class="grid2" style="margin-bottom:8px;">
+          <select id="filter-level" onchange="renderSangathan()">
+            <option value="ALL">Sabhi Star (All Levels)</option>
+            <option value="State">State (Rajya)</option>
+            <option value="District">District (Jila)</option>
+            <option value="Block">Block (Prakhand)</option>
+            <option value="Panchayat">Panchayat</option>
+            <option value="Club">Club (Gram/Ward)</option>
+          </select>
+          <input id="filter-area" placeholder="Kshetra ya Naam khojein..." oninput="renderSangathan()">
+        </div>
+      </div>
+      <div id="id-card-modal" class="id-print-box printable" hidden></div>
+      <div id="sangathan-list"></div>
+    </div>
+
+    <!-- 4. CAMPAIGNS -->
+    <div id="view-campaigns" class="view" hidden>
+      <h3 style="margin-bottom:8px;">🎯 Active Abhiyan (Campaigns)</h3>
+      <div id="campaigns-list"></div>
+
+      <div class="row" style="margin:16px 0 8px;">
+        <h3>🤲 Sahayata Aavedan (Beneficiaries)</h3>
+        <button type="button" onclick="toggleEl('add-ben-box')" class="btn sm teal">+ Madad Maangein</button>
+      </div>
+      <form id="add-ben-box" class="card" hidden>
+        <input id="b-name" placeholder="Zaruratmand ka Naam" required>
+        <input id="b-phone" type="tel" placeholder="Mobile Number" required>
+        <textarea id="b-aid" rows="2" placeholder="Kis tarah ki madad chahiye?" required></textarea>
+        <button type="submit" class="btn teal">Aavedan Jama Karein</button>
+      </form>
+      <div id="beneficiaries-list"></div>
+    </div>
+
+    <!-- 5. NOTIFICATIONS -->
+    <div id="view-notifs" class="view" hidden>
+      <h3 style="margin-bottom:10px;">🔔 Sanstha Suchnaein (Notices)</h3>
+      <div id="notifs-list"></div>
+    </div>
+
+    <!-- 6. AUTH -->
+    <div id="view-auth" class="view" hidden>
+      <div class="card">
+        <div class="tabs">
+          <button type="button" id="tab-login" aria-selected="true" onclick="switchAuth('login')">Login</button>
+          <button type="button" id="tab-signup" aria-selected="false" onclick="switchAuth('signup')">Signup</button>
+        </div>
+
+        <form id="form-login">
+          <div class="field"><label>Email</label><input id="l-email" type="email" placeholder="apna@email.com" required></div>
+          <div class="field"><label>Password</label><input id="l-pass" type="password" placeholder="••••••" required></div>
+          <p id="l-msg" class="msg"></p>
+          <button type="submit" class="btn teal">Login Karein</button>
+        </form>
+
+        <form id="form-signup" hidden>
+          <div class="field"><label>Pura Naam *</label><input id="s-name" placeholder="e.g. Rajesh Kumar" required></div>
+          <div class="field"><label>Mobile Number *</label><input id="s-phone" type="tel" placeholder="10 ank ka mobile" required></div>
+          <div class="field"><label>Email *</label><input id="s-email" type="email" placeholder="apna@email.com" required></div>
+          <div class="field"><label>Password *</label><input id="s-pass" type="password" minlength="6" placeholder="Kam se kam 6 akshar" required></div>
+          <div class="field"><label>Bhumika (Role)</label>
+            <select id="s-role" onchange="document.getElementById('admin-code-box').hidden = (this.value !== 'admin')">
+              <option value="member">Member / Padadhikari / Donor</option>
+              <option value="admin">Central Admin</option>
+            </select>
+          </div>
+          <div id="admin-code-box" class="field" hidden><label>Admin Passcode</label><input id="s-code" type="password" placeholder="Secret Code"></div>
+          <p id="s-msg" class="msg"></p>
+          <button type="submit" class="btn">Account Banayein</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 7. ADMIN -->
+    <div id="view-admin" class="view" hidden>
+      <div class="card" style="background:#0F4C45 !important;color:#fff !important;">
+        <h3>🛡️ Central Admin Control</h3>
+        <div class="grid2" style="margin-top:10px;margin-bottom:0;">
+          <div class="stat-box" style="margin:0;"><span class="hello">Kul Daan</span><strong id="adm-fund">₹0</strong></div>
+          <div class="stat-box" style="margin:0;"><span class="hello">Kul Kharch</span><strong id="adm-exp" style="color:#FF8A80;">₹0</strong></div>
+        </div>
+        <div class="stat-box" style="margin-top:10px;"><span class="hello">Net Balance</span><strong id="adm-bal" style="color:#A5D6A7;">₹0</strong></div>
+        <button type="button" onclick="exportCSV()" class="btn sm" style="margin-top:10px;">📊 CA Audit CSV Download</button>
+      </div>
+
+      <div class="card">
+        <h4>🎖️ Padadhikari Niyukti & Gopniya Anudan</h4>
+        <form id="assignForm" style="margin-top:10px;">
+          <input id="m-name" placeholder="Padadhikari ka Naam *" required>
+          <input id="m-phone" type="tel" placeholder="Mobile Number *" required>
+          <input id="m-email" type="email" placeholder="Email ID (Login matching ke liye) *" required>
+          <div class="grid2" style="margin:0;">
+            <select id="m-level">
+              <option value="State">State</option>
+              <option value="District">District</option>
+              <option value="Block">Block</option>
+              <option value="Panchayat">Panchayat</option>
+              <option value="Club">Club</option>
+            </select>
+            <input id="m-pos" placeholder="Pad (e.g. Adhyaksh)" required>
+          </div>
+          <div class="grid2" style="margin:0;">
+            <input id="m-state" value="Jharkhand" placeholder="State">
+            <input id="m-dist" placeholder="District (e.g. Ranchi)">
+          </div>
+          <div class="grid2" style="margin:0;">
+            <input id="m-block" placeholder="Block">
+            <input id="m-panch" placeholder="Panchayat">
+          </div>
+          <input id="m-club" placeholder="Club / Village Name">
+          <div class="grid2" style="margin:0;">
+            <input id="m-anudan" type="number" placeholder="Gopniya Anudan (₹)">
+            <select id="m-astatus"><option value="Pending">Pending</option><option value="Paid">Paid</option></select>
+          </div>
+          <input id="m-valid" value="31-03-2027" placeholder="Valid Till">
+          <div class="field"><label>Passport Photo (Optional)</label><input type="file" id="m-photo" accept="image/*"></div>
+          <button type="submit" class="btn teal">Pad Niyukt Karein</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h4>⚙️ Sanstha UPI & 80G Settings</h4>
+        <form id="settingsForm" style="margin-top:10px;">
+          <input id="set-upi" placeholder="Official UPI ID (e.g. devbiz@upi)" required>
+          <input id="set-reg" placeholder="80G / Trust Reg. No." required>
+          <input id="set-pan" placeholder="Sanstha PAN No." required>
+          <button type="submit" class="btn">Settings Save Karein</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h4>💸 Naya Kharch (Expense)</h4>
+        <form id="expenseForm" style="margin-top:10px;">
+          <input id="e-title" placeholder="Kharch ka vivaran" required>
+          <input id="e-amount" type="number" min="1" placeholder="Rashi (₹)" required>
+          <button type="submit" class="btn red">Kharch Jodein</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h4>🎯 Naya Abhiyan (Campaign)</h4>
+        <form id="campForm" style="margin-top:10px;">
+          <input id="c-title" placeholder="Abhiyan ka naam" required>
+          <input id="c-goal" type="number" min="100" placeholder="Target Rashi (₹)" required>
+          <button type="submit" class="btn teal">Abhiyan Shuru Karein</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h4>📢 Nayi Suchna (Notification)</h4>
+        <form id="notifForm" style="margin-top:10px;">
+          <input id="n-title" placeholder="Suchna ka shirshak" required>
+          <textarea id="n-msg" rows="2" placeholder="Pura sandesh" required></textarea>
+          <button type="submit" class="btn">Suchna Bhejein</button>
+        </form>
+      </div>
+
+      <div class="card" style="border-color:#B3261E;">
+        <h4 style="color:#B3261E;">⚠️ Danger Zone</h4>
+        <button type="button" onclick="resetTestData()" class="btn red" style="margin-top:8px;">🗑️ Saara Test Data Saaf Karein</button>
+      </div>
+    </div>
+
+    <div id="legal-modal" class="card" hidden></div>
+    <footer class="footer">
+      <p>© 2026 Devbiz Welfare Foundation • Ranchi, Jharkhand</p>
+      <p><a onclick="showLegal('terms')">Terms & Conditions</a> • <a onclick="showLegal('privacy')">Privacy Policy</a></p>
+    </footer>
+  </section>
+
+  <nav class="nav no-print">
+    <button type="button" id="nav-home" class="active" onclick="openTab('home')"><span>🏠</span><span>Home</span></button>
+    <button type="button" id="nav-donate" onclick="openTab('donate')"><span>💛</span><span>Donate</span></button>
+    <button type="button" id="nav-sangathan" onclick="openTab('sangathan')"><span>🏛️</span><span>Sangathan</span></button>
+    <button type="button" id="nav-campaigns" onclick="openTab('campaigns')"><span>🎯</span><span>Abhiyan</span></button>
+    <button type="button" id="nav-admin" onclick="openTab('admin')" hidden><span>🛡️</span><span>Admin</span></button>
+  </nav>
+</main>
 <script>
   const SUPABASE_URL = 'https://supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_YY5ytZFvo9NS6LidS1FKyQ_h670R2wL';
@@ -208,12 +393,7 @@
   let allDonations = [];
   let allExpenses = [];
   let isEnglish = false;
-  let gSettings = {
-    id: 1,
-    upi_id: 'devbiz@upi',
-    reg_no: '80G/DWF/2026-27',
-    pan_no: 'AAACD1234F'
-  };
+  let gSettings = { id: 1, upi_id: 'devbiz@upi', reg_no: '80G/DWF/2026-27', pan_no: 'AAACD1234F' };
 
   function openTab(tab) {
     document.querySelectorAll('.view').forEach(v => v.hidden = true);
@@ -281,15 +461,8 @@
       email: document.getElementById('l-email').value.trim().toLowerCase(),
       password: document.getElementById('l-pass').value
     });
-    if (error) {
-      msg.className = 'msg err';
-      msg.textContent = error.message;
-    } else {
-      msg.className = 'msg ok';
-      msg.textContent = 'Login safal!';
-      await initApp();
-      openTab('home');
-    }
+    if (error) { msg.className = 'msg err'; msg.textContent = error.message; }
+    else { msg.className = 'msg ok'; msg.textContent = 'Login safal!'; await initApp(); openTab('home'); }
   };
 
   document.getElementById('form-signup').onsubmit = async (e) => {
@@ -297,9 +470,7 @@
     const msg = document.getElementById('s-msg');
     const role = document.getElementById('s-role').value;
     if (role === 'admin' && document.getElementById('s-code').value !== ADMIN_PASSCODE) {
-      msg.className = 'msg err';
-      msg.textContent = 'Galat Admin Passcode!';
-      return;
+      msg.className = 'msg err'; msg.textContent = 'Galat Admin Passcode!'; return;
     }
     const name = document.getElementById('s-name').value.trim();
     const phone = document.getElementById('s-phone').value.trim();
@@ -308,44 +479,27 @@
 
     msg.className = 'msg';
     msg.textContent = 'Account ban raha hai...';
-    const { error } = await sb.auth.signUp({
-      email,
-      password,
-      options: { data: { name, phone, role } }
-    });
-
-    if (error) {
-      msg.className = 'msg err';
-      msg.textContent = error.message;
-      return;
-    }
+    const { error } = await sb.auth.signUp({ email, password, options: { data: { name, phone, role } } });
+    if (error) { msg.className = 'msg err'; msg.textContent = error.message; return; }
 
     const { data: existing } = await sb.from('members').select('id').eq('email', email).maybeSingle();
     if (!existing) {
       await sb.from('members').insert([{
-        name: name,
-        phone: phone,
-        email: email,
+        name, phone, email,
         role: role === 'admin' ? 'Admin' : 'Member',
         level: role === 'admin' ? 'State' : 'Club',
         position: role === 'admin' ? 'Central Admin' : 'Sadasya (Member)',
         state_name: 'Jharkhand'
       }]);
     }
-
-    msg.className = 'msg ok';
-    msg.textContent = 'Account ban gaya!';
-    await initApp();
-    openTab('home');
+    msg.className = 'msg ok'; msg.textContent = 'Account ban gaya!';
+    await initApp(); openTab('home');
   };
 
   async function logout() {
     await sb.auth.signOut();
-    currentUser = null;
-    isAdmin = false;
-    myLeader = null;
-    await initApp();
-    openTab('home');
+    currentUser = null; isAdmin = false; myLeader = null;
+    await initApp(); openTab('home');
   }
 
   async function initApp() {
@@ -361,16 +515,13 @@
     const { data: mems } = await sb.from('members').select('*').order('id', { ascending: false });
     allMembers = mems || [];
 
-    isAdmin = false;
-    myLeader = null;
+    isAdmin = false; myLeader = null;
     if (currentUser) {
       const meta = currentUser.user_metadata || {};
       const uEmail = (currentUser.email || '').toLowerCase().trim();
       const uPhone10 = last10(meta.phone);
       const uName = (meta.name || '').toLowerCase().trim();
-
       isAdmin = (uEmail === SUPER_ADMIN_EMAIL) || (meta.role === 'admin');
-
       if (!isAdmin) {
         myLeader = allMembers.find(m =>
           (m.email && m.email.toLowerCase().trim() === uEmail) ||
@@ -378,7 +529,6 @@
           (uName && m.name && m.name.toLowerCase().trim() === uName)
         ) || null;
       }
-
       document.getElementById('btn-auth-top').hidden = true;
       document.getElementById('btn-logout-top').hidden = false;
       document.getElementById('u-name').textContent = myLeader ? myLeader.name : (meta.name || currentUser.email);
@@ -386,17 +536,12 @@
       document.getElementById('d-phone').value = myLeader ? myLeader.phone : (meta.phone || '');
 
       const roleBadge = document.getElementById('u-role');
-      if (isAdmin) {
-        roleBadge.textContent = '🛡️ CENTRAL ADMIN';
-        roleBadge.className = 'badge admin';
-      } else if (myLeader) {
+      if (isAdmin) { roleBadge.textContent = '🛡️ CENTRAL ADMIN'; roleBadge.className = 'badge admin'; }
+      else if (myLeader) {
         const area = myLeader.club_name || myLeader.panchayat_name || myLeader.block_name || myLeader.district_name || myLeader.state_name || '';
         roleBadge.textContent = `${myLeader.level.toUpperCase()} • ${myLeader.position} (${area})`;
         roleBadge.className = 'badge leader';
-      } else {
-        roleBadge.textContent = (meta.role || 'MEMBER').toUpperCase();
-        roleBadge.className = 'badge';
-      }
+      } else { roleBadge.textContent = (meta.role || 'MEMBER').toUpperCase(); roleBadge.className = 'badge'; }
     } else {
       document.getElementById('btn-auth-top').hidden = false;
       document.getElementById('btn-logout-top').hidden = true;
@@ -412,19 +557,14 @@
     if (myLeader) {
       const area = [myLeader.club_name, myLeader.panchayat_name, myLeader.block_name, myLeader.district_name, myLeader.state_name].filter(Boolean).join(', ');
       lBox.hidden = false;
-      lBox.innerHTML = `<div class="row">
-        <div>
-          <span class="badge leader" style="margin:0 0 4px;">Aapka Adhikarik Pad</span>
-          <h4>${myLeader.position} (${myLeader.level})</h4>
-          <p class="muted">Kshetra: ${area}</p>
-          <p style="font-size:13px;margin-top:4px;"><strong>Gopniya Pad Anudan:</strong> ₹${myLeader.anudan_amt || 0} (<span style="color:${myLeader.anudan_status==='Paid'?'#1B6B3A':'#B3261E'};font-weight:800;">${myLeader.anudan_status || 'Pending'}</span>)</p>
-          <p class="muted">Valid Till: ${myLeader.valid_till || '31-03-2027'}</p>
-        </div>
-        <button type="button" onclick="openTab('sangathan');showIDCard(${myLeader.id})" class="btn sm teal">🪪 My ID Card</button>
-      </div>`;
-    } else {
-      lBox.hidden = true;
-    }
+      lBox.innerHTML = `<div class="row"><div>
+        <span class="badge leader" style="margin:0 0 4px;">Aapka Adhikarik Pad</span>
+        <h4>${myLeader.position} (${myLeader.level})</h4>
+        <p class="muted">Kshetra: ${area}</p>
+        <p style="font-size:13px;margin-top:4px;"><strong>Gopniya Pad Anudan:</strong> ₹${myLeader.anudan_amt || 0} (<span style="color:${myLeader.anudan_status==='Paid'?'#1B6B3A':'#B3261E'};font-weight:800;">${myLeader.anudan_status || 'Pending'}</span>)</p>
+        <p class="muted">Valid Till: ${myLeader.valid_till || '31-03-2027'}</p>
+      </div><button type="button" onclick="openTab('sangathan');showIDCard(${myLeader.id})" class="btn sm teal">🪪 My ID Card</button></div>`;
+    } else { lBox.hidden = true; }
 
     await loadData();
   }
@@ -434,5 +574,11 @@
     allDonations = dons || [];
     const totalDon = allDonations.reduce((s, x) => s + Number(x.amount || 0), 0);
     document.getElementById('tot-fund').textContent = '₹' + totalDon.toLocaleString('en-IN');
-
     document.getElementById('home-donations').innerHTML = allDonations.slice(0, 5).map(d =>
+      `<div class="card row"><div><strong>${d.donor_name || 'Shubhchintak'}</strong><p class="muted">${d.payment_mode || 'UPI'}</p></div><strong style="color:#0F4C45;">₹${Number(d.amount).toLocaleString('en-IN')}</strong></div>`
+    ).join('') || '<p class="muted">Abhi koi entry nahi hai.</p>';
+
+    if (isAdmin) {
+      const { data: exps } = await sb.from('expenses').select('*').order('id', { ascending: false });
+      allExpenses = exps || [];
+      const totalExp = allExpenses.reduce((s, x) => s + Number(x.amount || 0), 0);
